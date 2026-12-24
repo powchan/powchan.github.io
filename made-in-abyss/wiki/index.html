@@ -249,13 +249,94 @@ main h2:before{height:19px}.adjacent{font-size:13px}.adjacent .wiki{font-weight:
 .needs a,.needs>span{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--green);border-radius:6px;background:#edf4e8;padding:6px 10px;min-height:38px}
 .needs a:hover{text-decoration:underline}
 @media(max-width:740px){.choose-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.choose-items button{padding:7px 5px;gap:5px;font-size:13px}.choose-items img{width:23px;height:23px}.selectors{gap:6px 11px}#tailor .pickrow button{padding:4px 7px;font-size:13px}}
+
+/* Tutorial index and contextual links */
+.gd-shortcut,.gd-jump,.gd-dashboard,.gd-adj,.gd-shortcut>a,.gd-tile,.gd-head,.gd-pack{display:flex;align-items:center;gap:14px}
+.gd-shortcut{margin:17px 0 0;padding:13px 18px;background:linear-gradient(110deg,#e8f2e9,#eff2e6);border:1px solid #c7d8c7;border-radius:var(--round);color:var(--deep)}
+.gd-shortcut>a:first-child{flex:1;color:inherit;line-height:1.5}
+.gd-shortcut b{font-family:var(--serif);font-size:19px}
+.gd-shortcut small{display:block;font-size:14px;color:#4f695d}
+.gd-shortcut em{margin-left:auto;color:var(--green);font-size:14px;font-style:normal;white-space:nowrap;font-weight:600}
+.gd-shortcut a:first-child:hover b,.gd-jump:hover b,.gd-adj a:hover b{text-decoration:underline;text-underline-offset:4px}
+.gd-shortcut>a.gd-next,.gd-next{display:inline-flex;justify-content:center;align-items:center;font-weight:600;font-size:14px;min-height:42px;padding:6px 16px;background:#166658;border-radius:6px;color:#fff}
+.gd-shortcut>a.gd-next:hover,.gd-next:hover{background:#0a4d42}
+.gd-jump{justify-content:flex-start;font-size:15px;line-height:1.5;margin:17px 0;padding:12px 16px;border-radius:8px;background:#e7f0e7;color:#175c4c;gap:11px}
+.gd-jump span{flex:none;font-size:13px;letter-spacing:.06em;color:#446d5c}
+.gd-jump b{border-left:1px solid #b6ccbc;padding-left:13px}.gd-jump .si:last-child{margin-left:auto}
+.gd-dashboard{margin:22px 0 10px;flex-wrap:wrap;padding:19px 23px;border-radius:12px;background:var(--deep);color:#fffdf1}
+.gd-dashboard>div{line-height:1.55}.gd-dashboard span{display:block;color:#d1e1d6;font-size:14px}
+.gd-dashboard progress{height:9px;min-width:75px;flex:1;border:none;background:#48625b;border-radius:9px;appearance:none}
+.gd-dashboard progress::-webkit-progress-bar{background:#48625b;border-radius:9px}
+.gd-dashboard progress::-webkit-progress-value{background:#ebcb91;border-radius:9px}
+.gd-dashboard progress::-moz-progress-bar{background:#ebcb91;border-radius:9px}
+.gd-dashboard .gd-next{color:var(--deep);background:#f2d49d}.gd-dashboard .gd-next:hover{background:#ffe5b5}
+main .gd-local{font-size:14px;color:#526c62;line-height:1.7;margin:8px 0 14px}
+.gd-filters{margin-top:20px}
+.gd-cards,.gd-select,.gd-sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gd-tile{gap:14px;border:1px solid var(--sep);border-radius:10px;background:var(--white);padding:16px;align-items:flex-start;color:var(--ink)}
+.gd-tile>img{margin-top:4px}.gd-tile>svg{align-self:center;color:var(--green);margin-left:auto}
+.gd-tile>div{display:flex;flex-direction:column;gap:6px;min-width:0;align-self:stretch}
+.gd-tile strong{line-height:1.5;font-size:17px}.gd-tile small{font-size:14px;color:#52695f;line-height:1.7}
+.gd-tile:hover{border-color:#86b29d;background:#f4f9f1}
+.gd-counter{font-size:13px;color:#466b5f;border-radius:4px;padding:2px 9px;background:#e9f2eb;white-space:nowrap;flex:none}
+.gd-finished{color:white;background:var(--green)}.gd-tile .gd-counter{margin-top:auto;align-self:flex-start}
+.gd-head{justify-content:space-between;margin-top:27px}.gd-head h2{margin:0}
+.gd-pack{align-items:flex-start;border-left:3px solid #c59443;background:#f4eedf;padding:15px 20px;border-radius:4px 9px 9px 4px;margin:21px 0;color:#473d2a}
+.gd-pack .si{margin-top:4px;color:#885c26}.gd-pack p{margin:3px 0 0}
+.gd-picture button{height:clamp(180px,32vw,400px)}.gd-picture img{height:100%;object-fit:cover}
+.gd-spoiler{margin:17px 0 23px}.gd-spoiler small{color:#5d6e60}
+.gd-steps{list-style:none;padding:0;margin:0 0 23px}
+.gd-steps li{scroll-margin-top:6px;padding:13px 0 17px 0;margin:0;border-bottom:1px solid var(--sep)}
+.gd-steps label{display:flex;align-items:center;gap:13px;min-height:42px;cursor:pointer;font-size:17px;line-height:1.55}
+.gd-steps label>span{font:600 15px/32px Consolas,monospace;color:#356856;background:#e2efe5;border-radius:50%;text-align:center;min-width:32px;height:32px}
+.gd-steps p{margin:4px 36px 0 45px}.gd-steps label:has(input:checked)>span{background:#176756;color:#fff}
+.gd-steps input,.gd-select input{margin:0;flex:none;accent-color:var(--green);width:19px;height:19px;cursor:pointer}
+.gd-steps input{margin-left:auto}.gd-steps label:hover b{color:var(--green)}
+.gd-links{display:flex;gap:9px 18px;flex-wrap:wrap}.gd-links a{display:inline-flex}
+.gd-adj{border-top:1px solid var(--sep);margin-top:25px;padding-top:18px;justify-content:space-between}
+.gd-adj a{display:block;max-width:48%;line-height:1.6}.gd-adj small{display:block;font-size:13px;color:var(--muted)}.gd-adj a:last-child{text-align:right}
+.gd-diagram{margin:15px 0}.gd-diagram svg{max-width:100%;width:650px;background:#fffdf4;display:block;margin:0 auto;border:1px solid #d9decc;border-radius:8px}
+.gd-diagram text{font-size:17px;font-weight:600;fill:#243e37;text-anchor:middle}.gd-diagram figcaption{font-size:14px;color:#536d61;text-align:center;margin-top:10px}
+
+.gd-calc,.gd-practice{background:#eef4ed;border:1px solid #ceddcf;border-radius:12px;padding:20px;margin:16px 0 23px}
+.gd-practice h3{margin:0;color:var(--deep);font-size:18px}.gd-practice p{margin:5px 0 14px}
+.gd-options{display:flex;flex-wrap:wrap;gap:9px}
+.gd-options button,.gd-select label{background:var(--white);border:1px solid #b0cbbb;border-radius:7px;padding:9px 12px;cursor:pointer;line-height:1.55;font-size:15px}
+.gd-options button:hover,.gd-select label:hover{border-color:#307461}
+.gd-options button[aria-pressed=true]{background:#176756;color:white;border-color:#176756}
+[data-solved=false] .gd-options button[aria-pressed=true]{background:#874820;border-color:#874820}
+.gd-practice output,.gd-calc output{display:block;margin-top:16px;line-height:1.7;color:#215c4c;font-weight:600}
+[data-solved=false] output{color:#804722}
+.gd-select label{display:flex;align-items:center;gap:10px}.gd-select{margin-bottom:15px}
+.gd-sliders label{display:block;padding:0 8px;color:#376253}.gd-sliders strong{float:right}
+.gd-sliders input,.gd-sliders select{display:block;width:100%;accent-color:var(--green);margin:7px 0 0;min-height:34px}
+#gd-bill>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}#gd-bill span{color:var(--ink);background:var(--white);padding:5px 10px;font-weight:500;border-radius:6px;font-size:14px}
+.gd-tile[hidden],[data-course-group][hidden],#course-done[hidden]{display:none!important}
+@media(min-width:931px) and (max-width:1080px), (max-width:740px){
+.gd-cards{grid-template-columns:1fr}.gd-tile{padding:13px;gap:12px}
+}
+@media(max-width:660px){
+.gd-shortcut{padding:12px;display:grid;grid-template-columns:1fr auto;gap:8px}.gd-shortcut>a:first-child{gap:10px}
+.gd-shortcut>a:first-child img{width:33px;height:33px}.gd-shortcut small,.gd-shortcut .si{display:none}
+.gd-shortcut b{font-size:16px}.gd-shortcut em{display:block;font-size:12px;margin-left:0}
+.gd-shortcut>a.gd-next{padding:7px 10px;font-size:13px}
+.gd-pack,.gd-practice,.gd-calc{padding:13px;gap:8px}.gd-steps label{font-size:16px;gap:9px}
+.gd-steps p{margin:4px 2px 0 0}.gd-steps input{width:21px;height:21px}
+.gd-dashboard{padding:15px;gap:12px;display:grid;grid-template-columns:1fr 1fr}.gd-dashboard>div{grid-column:1/-1}
+.gd-dashboard progress{width:100%}.gd-dashboard .gd-next{padding:6px 8px;font-size:13px}
+.gd-select,.gd-sliders{grid-template-columns:1fr;gap:7px}.gd-jump{padding:10px;gap:7px}.gd-jump span{display:none}.gd-jump b{border:none;padding:0}
+.gd-adj b{font-size:15px}.gd-options{display:grid}.gd-options button{text-align:left}
+}
+@media(max-width:400px){.gd-shortcut>a:first-child>img{display:none}.gd-shortcut>a:first-child{gap:7px}.gd-tile>svg{display:none}.gd-tile>img{width:30px;height:30px}}
+@media print{.gd-filters,.gd-adj,.gd-shortcut,.gd-jump{display:none}.gd-steps li,.gd-tile,.gd-practice,.gd-calc{break-inside:avoid}}
 </style>
-<link rel="preload" as="script" href="assets/catalog.03b00cf77b40.js">
+<link rel="preload" as="script" href="assets/catalog.cbdbf9ec68f0.js">
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol viewBox="0 0 24 24" id="g-home"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3z"/></symbol>
 <symbol viewBox="0 0 24 24" id="g-mark"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="g-book"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14M5 9h4m-4 4h4m6-4h4m-4 4h4"/></symbol>
 <symbol viewBox="0 0 24 24" id="g-compass"><circle cx="12" cy="12" r="9.7"/><path d="m17 7-3 7-7 3 3-7zM10 10l4 4"/></symbol>
 <symbol viewBox="0 0 24 24" id="g-layers"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
 <symbol viewBox="0 0 24 24" id="g-wave"><path d="M2 7q2.5 3 5 0t5 0 5 0 5 0M2 12q2.5 3 5 0t5 0 5 0 5 0M2 17q2.5 3 5 0t5 0 5 0 5 0"/></symbol>
@@ -291,16 +372,16 @@ main h2:before{height:19px}.adjacent{font-size:13px}.adjacent .wiki{font-weight:
 </div></header>
 <button aria-label="关闭目录" id="veil" hidden></button>
 <div class="layout">
-<nav class="sidebar" id="nav" aria-label="百科目录"><div class="nav-mob">百科目录<button id="menu-close" aria-label="关闭目录"><svg class="si"><use href="#g-close"/></svg></button></div><section><h2>探窟指南</h2><a data-nav="home" href="#home"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-home"></use></svg><span>百科首页</span></a><a data-nav="start" href="#start"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-compass"></use></svg><span>第一次下潜</span></a><a data-nav="atlas" href="#atlas"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-layers"></use></svg><span>七层地图</span></a><a data-nav="field" href="#field"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-wave"></use></svg><span>上升负荷与诅咒</span></a><a data-nav="divert" href="#divert"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-route"></use></svg><span>导流锚布置</span></a></section><section><h2>深入七层</h2><a data-nav="ruins" href="#ruins"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-layers"></use></svg><span>七座遗迹与工坊</span></a><a data-nav="habitat" href="#habitat"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-compass"></use></svg><span>植被与矿脉</span></a><a data-nav="equipment" href="#equipment"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-box"></use></svg><span>装备与野炊</span></a><a data-nav="rewards" href="#rewards"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-gem"></use></svg><span>遗迹珍宝与首领武器</span></a></section><section><h2>图鉴与配方</h2><a data-nav="dig" href="#dig"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-brush"></use></svg><span>发掘与鉴定</span></a><a data-nav="relics" href="#relics"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-gem"></use></svg><span>遗物图鉴</span></a><a data-nav="whistles" href="#whistles"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-whistle"></use></svg><span>五阶探窟笛</span></a><a data-nav="bestiary" href="#bestiary"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-paw"></use></svg><span>生物图鉴</span></a><a data-nav="inventory" href="#inventory"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-box"></use></svg><span>方块与物品</span></a><a data-nav="recipes" href="#recipes"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-grid"></use></svg><span>合成与加工</span></a></section><section><h2>营地与补给</h2><a data-nav="camp" href="#camp"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-fire"></use></svg><span>扎营与料理</span></a><a data-nav="mail" href="#mail"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-mail"></use></svg><span>传报船与寄货</span></a><a data-nav="exchange" href="#exchange"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-scale"></use></svg><span>价值交易</span></a></section><section><h2>实用资料</h2><a data-nav="settings" href="#settings"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-settings"></use></svg><span>安装与配置</span></a><a data-nav="faq" href="#faq"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-help"></use></svg><span>常见问题</span></a><a data-nav="saved" href="#saved"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-mark"></use></svg><span>我的笔记</span></a></section>
+<nav class="sidebar" id="nav" aria-label="百科目录"><div class="nav-mob">百科目录<button id="menu-close" aria-label="关闭目录"><svg class="si"><use href="#g-close"/></svg></button></div><section><h2>探窟指南</h2><a data-nav="home" href="#home"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-home"></use></svg><span>百科首页</span></a><a data-nav="guides" href="#guides"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-book"></use></svg><span>探窟教程</span></a><a data-nav="start" href="#start"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-compass"></use></svg><span>第一次下潜</span></a><a data-nav="atlas" href="#atlas"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-layers"></use></svg><span>七层地图</span></a><a data-nav="field" href="#field"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-wave"></use></svg><span>上升负荷与诅咒</span></a><a data-nav="divert" href="#divert"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-route"></use></svg><span>导流锚布置</span></a></section><section><h2>深入七层</h2><a data-nav="ruins" href="#ruins"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-layers"></use></svg><span>七座遗迹与工坊</span></a><a data-nav="habitat" href="#habitat"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-compass"></use></svg><span>植被与矿脉</span></a><a data-nav="equipment" href="#equipment"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-box"></use></svg><span>装备与野炊</span></a><a data-nav="rewards" href="#rewards"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-gem"></use></svg><span>遗迹珍宝与首领武器</span></a></section><section><h2>图鉴与配方</h2><a data-nav="dig" href="#dig"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-brush"></use></svg><span>发掘与鉴定</span></a><a data-nav="relics" href="#relics"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-gem"></use></svg><span>遗物图鉴</span></a><a data-nav="whistles" href="#whistles"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-whistle"></use></svg><span>五阶探窟笛</span></a><a data-nav="bestiary" href="#bestiary"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-paw"></use></svg><span>生物图鉴</span></a><a data-nav="inventory" href="#inventory"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-box"></use></svg><span>方块与物品</span></a><a data-nav="recipes" href="#recipes"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-grid"></use></svg><span>合成与加工</span></a></section><section><h2>营地与补给</h2><a data-nav="camp" href="#camp"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-fire"></use></svg><span>扎营与料理</span></a><a data-nav="mail" href="#mail"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-mail"></use></svg><span>传报船与寄货</span></a><a data-nav="exchange" href="#exchange"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-scale"></use></svg><span>价值交易</span></a></section><section><h2>实用资料</h2><a data-nav="settings" href="#settings"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-settings"></use></svg><span>安装与配置</span></a><a data-nav="faq" href="#faq"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-help"></use></svg><span>常见问题</span></a><a data-nav="saved" href="#saved"><svg width="18" height="18" aria-hidden="true" class="si"><use href="#g-mark"></use></svg><span>我的笔记</span></a></section>
 <div class="edition">模组版本 2.0.0<br>Java 1.20.4　·　Fabric</div></nav>
 <div class="maincol"><main id="maincontent" tabindex="-1"><noscript>请用启用 JavaScript 的浏览器打开此百科。</noscript></main>
-<footer><a href="#home">来自深渊　/　模组 Wiki</a><span>非官方同人模组　·　2.0.0　·　921 个页面</span><button id="go-top">返回顶部 <svg class="si"><use href="#g-top"/></svg></button></footer></div>
+<footer><a href="#home">来自深渊　/　模组 Wiki</a><span>非官方同人模组　·　2.0.0　·　944 个页面</span><button id="go-top">返回顶部 <svg class="si"><use href="#g-top"/></svg></button></footer></div>
 </div>
 <dialog id="finder" aria-label="全站搜索"><div class="search-line"><svg class="si"><use href="#g-search"/></svg><input id="query" type="search" placeholder="输入名称、用途或物品 ID" aria-label="搜索词条" autocomplete="off"><button data-close="finder" aria-label="关闭搜索"><svg class="si"><use href="#g-close"/></svg></button></div>
 <div id="hits"></div><div class="keyhelp">↑ ↓ 选择　·　回车打开　·　Esc 关闭</div></dialog>
 <dialog id="viewer" aria-label="实机截图"><button data-close="viewer" aria-label="关闭大图"><svg class="si"><use href="#g-close"/></svg></button><img id="photo-zoom" alt=""><p id="photo-cap"></p></dialog>
 <div id="toast" role="status"></div>
-<script src="assets/catalog.03b00cf77b40.js"></script>
+<script src="assets/catalog.cbdbf9ec68f0.js"></script>
 <script>'use strict';
 const {pages,inventory,cat,recipes,roman,layers,relics,icons,models,shots}=DB
 const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q))
@@ -378,10 +459,12 @@ function populate(scope=root){
   })
 }
 const storeKey='deepwell-wiki.1'
-let memory={book:[],pack:[],fav:[],note:''},persist=true
+const studyIds=new Set(Object.entries(DB.course).flatMap(([key,v])=>v.steps.map((_,i)=>key+'.'+i)))
+let memory={book:[],pack:[],fav:[],study:[],note:''},persist=true
 try{
   const raw=JSON.parse(localStorage.getItem(storeKey)||'{}')
   for(const key of ['book','pack','fav'])if(Array.isArray(raw[key]))memory[key]=[...new Set(raw[key].filter(id=>typeof id==='string'&&(key==='book'?relics.includes(id):Object.hasOwn(key==='pack'?DB.packNames:pages,id))))]
+  if(Array.isArray(raw.study))memory.study=[...new Set(raw.study.filter(id=>studyIds.has(id)))]
   if(typeof raw.note==='string')memory.note=raw.note.slice(0,3000)
 }catch{persist=false}
 function writeMemory(){
@@ -404,6 +487,7 @@ function mark(){
     n.textContent=(id==='pack'?'已准备 ':'已收集 ')+memory[id].length+' / '+(id==='pack'?9:15)+(persist?'':' · 当前仅本次有效')
   })
   if(by('coverage'))by('coverage').style.width=(memory.book.length*100/15)+'%'
+  if(['home','saved','guides'].includes(pageKey)||Object.hasOwn(DB.course,pageKey))markLessons()
 }
 function favorite(k){
    memory.fav=memory.fav.includes(k)?memory.fav.filter(v=>v!==k):[k,...memory.fav]
@@ -423,7 +507,7 @@ function notes(){
 }
 function notesText(){
   const list=(ids,pack=false)=>ids.length?ids.map(k=>'• '+(pack?DB.packNames[k]:pages[k].title)).join('\n'):'暂无'
-  return '来自深渊　/　我的探窟笔记　2.0.0\n\n'+memory.note+'\n\n已收藏\n'+list(memory.fav)+'\n\n已准备的行囊\n'+list(memory.pack,true)+'\n\n已收集的遗物\n'+list(memory.book)
+  return '来自深渊　/　我的探窟笔记　2.0.0\n\n'+memory.note+'\n\n已收藏\n'+list(memory.fav)+'\n\n已准备的行囊\n'+list(memory.pack,true)+'\n\n已收集的遗物\n'+list(memory.book)+'\n\n探窟教程进度\n'+lessonNotes()
 }
 function exportNotes(){
   const str=notesText()
@@ -573,6 +657,7 @@ function lookup(q){
   }
   return Object.values(pages).map(p=>[p.key,score(p)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0])
 }
+let resumeLesson=''
 let searchQueue=[]
 function moreHits(){
   by('more-hits')?.remove()
@@ -669,13 +754,24 @@ function render(key,scroll=true){
     if(by('tailor'))planGear()
     if(by('ring-lab'))orbit()
     if(pageKey==='saved')notes()
+    if(Object.hasOwn(DB.course,pageKey))updateLessonTools()
     mark();populate()
     if(scroll){window.scrollTo(0,0);root.focus({preventScroll:true})}
+    if(resumeLesson===pageKey){
+      const next=$('.gd-steps input:not(:checked)')
+      if(next){
+        next.closest('li').scrollIntoView({block:'start'})
+        next.focus({preventScroll:true})
+      }
+    }
+    resumeLesson=''
 }
 document.addEventListener('click',ev=>{
   const a=ev.target.closest('a')
   if(a){
     if(a.getAttribute('href')==='#maincontent'){ev.preventDefault();root.focus();return}
+    if(a.hasAttribute('data-resume')&&a.dataset.partial==='true'&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey&&ev.button===0)
+      resumeLesson=a.hash.slice(1)
     if(finder.open)finder.close()
     menu(false)
     if(a.hash&&a.getAttribute('href')===location.hash){ev.preventDefault();window.scrollTo(0,0)}
@@ -685,6 +781,9 @@ document.addEventListener('click',ev=>{
   const b=ev.target.closest('button')
   if(!b)return
   const d=b.dataset
+  if(d.courseFilter)filterLessons(d.courseFilter)
+  if(d.buyPreset)setSupplies(d.buyPreset)
+  if(d.attempt!==undefined)answerLesson(b)
   if(b.id==='search-open')openSearch()
   if(b.id==='menu')menu(true)
   if(b.id==='veil'||b.id==='menu-close')menu(false)
@@ -729,6 +828,7 @@ document.addEventListener('click',ev=>{
 })
 root.addEventListener('input',ev=>{
   const e=ev.target
+  if(e.id.startsWith('gd-')||e.hasAttribute('data-buy'))updateLessonTools()
   if(e.id==='filter')runFilter()
   if(e.id==='height')locate()
   if(['power','other','anchor-mode','with-crown'].includes(e.id))simulate()
@@ -755,6 +855,105 @@ window.addEventListener('hashchange',()=>{if(finder.open)finder.close();if(viewe
 window.addEventListener('resize',()=>{if(window.innerWidth>930&&!by('veil').hidden)menu(false)})
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 render(current(),false)
+
+// Lesson checkmarks share the existing local notebook. Do not load game data.
+function lessonState(){
+  const checked=new Set(memory.study)
+  return Object.entries(DB.course).map(([key,course])=>{
+    const done=course.steps.filter((_,i)=>checked.has(key+'.'+i)).length
+    const total=course.steps.length
+    return {key,done,total,complete:done===total}
+  })
+}
+function lessonNotes(){
+  return lessonState().filter(v=>v.done).map(v=>{
+    const steps=DB.course[v.key].steps.map((s,i)=>(memory.study.includes(v.key+'.'+i)?'☑ ':'☐ ')+s)
+    return pages[v.key].title+'（'+v.done+'/'+v.total+'）\n'+steps.join('\n')
+  }).join('\n\n')||'暂无'
+}
+function markLessons(){
+  const rows=lessonState(),finished=rows.filter(v=>v.complete).length
+  const last=memory.study.at(-1)?.split('.')[0]
+  const index=Math.max(0,rows.findIndex(v=>v.key===last))
+  const next=rows.slice(index).concat(rows.slice(0,index)).find(v=>!v.complete)
+  const caption='已完成 '+finished+' / '+rows.length+' 篇 · '+memory.study.length+' / '+studyIds.size+' 步'
+  for(const elt of $$('[data-resume]')){
+    elt.href=next?'#'+next.key:'#guides'
+    elt.textContent=next?(!last?'开始第一篇':next.done?'继续第 '+(rows.indexOf(next)+1)+' 篇':'接着读第 '+(rows.indexOf(next)+1)+' 篇'):'回看教程'
+    elt.dataset.partial=String(!!next?.done)
+    elt.title=next?pages[next.key].title:'所有教程均已完成'
+    elt.setAttribute('aria-label',elt.textContent+'，'+elt.title)
+  }
+  const total=$('[data-total]')
+  if(total)total.textContent=caption
+  const meter=$('.gd-dashboard progress')
+  if(meter)meter.value=100*memory.study.length/studyIds.size
+  for(const el of $$('[data-course]')){
+    const row=rows.find(v=>v.key===el.dataset.course)
+    el.textContent=row.complete?'✓ 已完成':row.done?'完成 '+row.done+' / '+row.total+' 步':row.total+' 步'
+    el.classList.toggle('gd-finished',row.complete)
+  }
+  for(const el of $$('[data-volatile]'))el.textContent=persist?'':' 当前浏览器只保留本次进度，请及时导出。'
+  const review=by('gd-review')
+  if(review){
+    review.innerHTML='<p>'+caption+'　<a class="wiki" href="#guides">查看教程目录 →</a></p><div class="mini-list">'+
+      rows.filter(v=>v.done).map(v=>one(v.key,v.done+' / '+v.total+' 步')).join('')+'</div>'
+  }
+}
+function filterLessons(option){
+  const status=lessonState()
+  for(const b of $$('[data-course-filter]'))b.setAttribute('aria-pressed',String(b.dataset.courseFilter===option))
+  for(const item of $$('[data-unit]')){
+    const key=item.dataset.unit
+    item.hidden=option==='未完成'?status.find(v=>v.key===key).complete:
+      option!=='全部'&&DB.course[key].group!==option
+  }
+  for(const section of $$('[data-course-group]')){
+    const count=section.querySelectorAll('[data-unit]:not([hidden])').length
+    section.hidden=!count
+    section.querySelector('h2 small').textContent=count+' 篇'
+  }
+  by('course-done').hidden=!!$('[data-unit]:not([hidden])')
+}
+function answerLesson(button){
+  const box=button.closest('.gd-practice')
+  const right=button.dataset.attempt===box.dataset.answer
+  for(const b of box.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button))
+  box.dataset.solved=String(right)
+  box.querySelector('output').textContent=(right?'答对了。':'再想一想。')+button.dataset.tip
+}
+function setSupplies(preset){
+  const selected=preset==='basic'?['bedrock_drill','field_meter','red_whistle','brush']:
+    preset==='next'?['appraisal_bench','relay','ruin_chart']:[]
+  for(const e of $$('[data-buy]'))e.checked=selected.includes(e.value)
+  updateLessonTools()
+}
+function updateLessonTools(){
+  if(by('gd-shop')){
+    const totals=new Map()
+    for(const c of $$('[data-buy]:checked')){
+      const row=DB.shopping.find(v=>v.key===c.value)
+      for(const [name,count] of Object.entries(row.cost))totals.set(name,(totals.get(name)||0)+count)
+    }
+    by('gd-bill').innerHTML=totals.size?
+      '<b>需要准备</b><div>'+[...totals].map(([k,n])=>'<span>'+safe(k)+' × '+n+'</span>').join('')+'</div>':
+      '勾选上方工具，查看合计用料。'
+  }
+  if(by('gd-ascent')){
+    const strength=Number(by('gd-force').value),rise=Number(by('gd-rise').value)
+    const strain=Math.max(0,rise-3.5)*strength,hits=Math.floor((strain+1e-9)/6)
+    by('gd-force-value').textContent=strength.toFixed(2)
+    by('gd-rise-value').textContent=rise+' 格'
+    const first=strength>0?'首次触发约在爬升 '+(3.5+6/strength).toFixed(2)+' 格处。':'实际力场为零时不会增加负荷。'
+    by('gd-ascent-result').textContent='累计新增 '+strain.toFixed(2)+' 点，预计触发 '+hits+' 次。'+first+'  '+(hits?'可以在中途增加休息平台。':'全程仍要留意实际读数。')
+  }
+  if(by('gd-mail')){
+    const n=Number(by('gd-qty').value),floor=Number(by('gd-floor').value),ships=Math.ceil(n/16)
+    by('gd-qty-value').textContent=n+' 件'
+    const parts=Array.from({length:ships},(_,i)=>Math.min(n-i*16,16))
+    by('gd-parcels').textContent='需要 '+ships+' 艘船，分装 '+parts.join(' + ')+' 件。每艘从放飞起约 '+floor*10+' 秒到达，收件人要领取 '+ships+' 次。'
+  }
+}
 </script>
 </body>
 </html>
