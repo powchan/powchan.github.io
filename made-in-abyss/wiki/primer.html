@@ -1,0 +1,1258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f9f7ef">
+<meta name="description" content="非官方 Minecraft Java 版模组《来自深渊》的探窟手记。星之罗盘、七层路线、白笛、遗物、返程方法与游戏截图。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>来自深渊 · 入门手册</title>
+<style>/* Mist, pale stone, warm paper and the red whistle. */
+:root {
+  color-scheme: light;
+  --paper:#faf9f4; --white:#fffefa; --ink:#263e4b; --strong:#183848; --mute:#536e7c;
+  --mist:#e9f1f4; --hair:#d7dfdf; --line:#c4d1d5; --blue:#275e77; --red:#ad3e38;
+  --dark-red:#8a2e29; --sand:#f0ecde; --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  --num:ui-monospace,Consolas,monospace; --max:1180px; --bar:72px;
+  scroll-padding-top:calc(var(--bar) + 1rem);
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.78 var(--sans);
+       overflow-wrap:anywhere; -webkit-font-smoothing:antialiased }
+h1,h2,h3,h4,p,figure,ol { margin:0 }
+h1,h2,h3,h4 { color:var(--strong); line-height:1.34; text-wrap:pretty }
+h1,h2,h3 { font-family:var(--serif) }
+h2 { font-size:clamp(1.87rem,3vw,2.55rem); letter-spacing:.035em }
+h3 { font-size:1.48rem }
+h4 { font-size:1.08rem }
+strong { color:var(--strong) }
+img { display:block; max-width:100% }
+a { color:var(--blue); text-decoration:none }
+a:hover,button:hover { color:var(--red) }
+button,input,select { color:var(--ink); font:inherit; min-width:0; line-height:1.4 }
+button { border:0; background:none; cursor:pointer; padding:0 }
+input,select { display:block; width:100%; padding:.7em .8em; background:var(--white);
+               border:1px solid #a4b8bf; border-radius:6px }
+input[type=checkbox] { padding:0; width:1.22rem; height:1.22rem; accent-color:var(--blue);
+                       margin:.28rem 0 0; flex-shrink:0 }
+input:disabled,select:disabled { color:var(--mute); opacity:.8 }
+a,button { touch-action:manipulation }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible {
+  outline:3px solid #197a9d; outline-offset:4px
+}
+main:focus,.leaf:focus { outline:none }
+svg { flex-shrink:0; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linejoin:round;
+      stroke-linecap:round }
+.skip { position:absolute; top:-8rem; left:3rem; padding:.5rem 1rem; z-index:10; background:white }
+.skip:focus { top:1rem }
+.wrap { max-width:var(--max); width:calc(100% - 96px); margin:0 auto }
+.muted,.minor { color:var(--mute); font-size:.9rem }
+.eyebrow,.kicker { letter-spacing:.15em; text-transform:uppercase; font-size:.77rem;
+                   font-weight:700; color:var(--blue); line-height:1.45 }
+.pixel { image-rendering:pixelated; object-fit:contain }
+/* Masthead */
+.head { position:sticky; top:0; z-index:5; background:var(--paper); box-shadow:0 1px #193e501f }
+.bar,.wordmark,.tabs,.searchBtn,.action,.light,.heroLinks,.kicker,.quick a,.other,.dbar,.footLinks,.crumbs {
+  display:flex; align-items:center
+}
+.bar { min-height:var(--bar); gap:clamp(18px,2vw,32px) }
+.wordmark { color:var(--strong); gap:10px; line-height:1.13; margin-right:16px; flex-shrink:0 }
+.wordmark img { width:34px; height:34px }
+.wordmark b { display:block; font:700 1.34rem/1.13 var(--serif); letter-spacing:.16em }
+.wordmark small { display:block; font:700 .56rem/1.2 var(--sans); letter-spacing:.17em; margin-top:4px }
+.tabs { gap:clamp(14px,2.55vw,40px); font-size:.95rem }
+.tabs a,.searchBtn { color:var(--ink) }
+.tabs a:hover,.searchBtn:hover,.toc a:hover { color:var(--red) }
+.tabs [aria-current] { color:var(--red); font-weight:700 }
+.searchBtn { margin-left:auto; gap:.53rem; font-size:.94rem; padding:.6rem .2rem }
+kbd { border:1px solid var(--line); border-radius:4px; padding:1px 6px; color:var(--mute); font:13px/1.25 var(--num) }
+.action,.light { width:fit-content; display:inline-flex; justify-content:center; gap:.6rem;
+                 background:var(--red); border-radius:6px; padding:.82rem 1.25rem;
+                 font-weight:650; line-height:1.4; color:white }
+.action:hover { background:var(--dark-red); color:white }
+.get { font-size:.92rem; gap:0; padding:.72rem 1.04rem }
+.get svg { margin-right:.48rem }
+.light { color:var(--strong); background:var(--white) }
+.light:hover { background:var(--mist); color:var(--red) }
+.hero { position:relative; color:white; background:#476678; isolation:isolate }
+.hero .wide,.map>img { width:100%; height:100%; position:absolute; inset:0;
+                       object-fit:cover; object-position:center 56%; z-index:-2 }
+.hero:before,.map:before { content:""; position:absolute; inset:0; z-index:-1 }
+.hero:before { background:linear-gradient(90deg,rgba(16,41,57,.87),rgba(22,47,62,.71) 21%,
+                       rgba(20,46,62,.47) 40%,rgba(20,53,72,.1) 68%,transparent 100%) }
+.hero .wrap { padding:clamp(64px,5vw,93px) 0 clamp(53px,5vw,96px) }
+.kicker { color:#f1f7fa; gap:14px; font-weight:600; font-size:.75rem; letter-spacing:.19em }
+.kicker i { height:1px; width:32px; background:currentColor }
+.kicker span { opacity:.66 }
+h1 { color:white; font-size:clamp(3.05rem,5.07vw,4.87rem); letter-spacing:.055em;
+     margin:18px 0 10px; line-height:1.25; text-shadow:0 2px 8px #15324344 }
+.hero p { font-size:1.09rem; line-height:1.7; letter-spacing:.045em; text-shadow:0 1px 5px #132732 }
+.heroLinks { margin-top:32px; gap:14px }
+.heroLinks span { font-family:var(--sans); font-size:1.19em; line-height:1 }
+.stamp { position:absolute; bottom:14px; right:max(24px,calc((100vw - var(--max))/2));
+         background:#19394dd1; border-radius:4px; color:#fffcf2; font-size:.75rem; letter-spacing:.04em;
+         padding:5px 12px }
+.stamp:hover { color:white; background:var(--blue) }
+.quick { display:grid; grid-template-columns:repeat(3,1fr); padding:31px 0; border-bottom:1px solid var(--line) }
+.quick a { gap:18px; padding:0 clamp(16px,3.5vw,58px); line-height:1.55; color:var(--ink) }
+.quick a:first-child { padding-left:0 }
+.quick a:last-child { padding-right:0 }
+.quick a+a { border-left:1px solid var(--line) }
+.quick a:hover,.quick a:hover i { color:var(--red) }
+.quick small { display:block; font-size:.88rem; margin-top:.1rem; color:var(--mute) }
+.quick b { font-size:1.12rem; letter-spacing:.035em }
+.quick .pixel { width:44px; height:44px }
+.quick i { margin-left:auto; font:1.25rem var(--sans); color:#698595 }
+/* Section cutaway and waypoints */
+.contents { margin-top:56px; display:grid; grid-template-columns:.36fr .64fr; gap:clamp(42px,5vw,78px) }
+.map { position:relative; border-radius:12px; overflow:hidden; isolation:isolate;
+       background:#486775; color:white }
+.map>img { object-position:center 30% }
+.map:before { background:linear-gradient(0deg,#0d273ddb,transparent 19%) }
+.map>div { position:absolute; bottom:24px; left:29px; display:flex; gap:6px; flex-direction:column }
+.map span { letter-spacing:.18em; font-size:.83rem; font-weight:700 }
+.map small { color:#dbe7ed }
+.paths { min-width:0; padding:4px 0 }
+.paths h2 { margin:.56rem 0 .96rem }
+.paths p { max-width:45em }
+.atY { display:flex; gap:.8rem; align-items:center; margin-top:1.32rem; padding:12px 17px; border-radius:8px;
+       font-weight:600; background:var(--mist) }
+.atY input { width:114px; padding:.42em .62em; font-family:var(--num) }
+.atY a { margin-left:auto; font-size:.94rem }
+.atY a:not([href]) { font-size:.89rem; color:var(--mute); font-weight:400 }
+.rows { margin:1.55rem 0 1.13rem; border-top:1px solid var(--line) }
+.depth { display:grid; grid-template-columns:46px 1fr auto 30px; align-items:center; color:var(--ink);
+         gap:12px; line-height:1.5; padding:17px 0; border-bottom:1px solid var(--hair) }
+.depth b,.toc i { color:var(--blue); font:normal 1.31rem/1.5 var(--serif); text-align:center }
+.depth strong { letter-spacing:.05em; font-size:1.05rem }
+.depth small { display:block; color:var(--mute); font-size:.9rem; margin-top:3px }
+.depth span { color:var(--mute); font: .9rem/1.4 var(--num); font-variant-numeric:tabular-nums }
+.depth em { font:normal 1.08rem/1.45 var(--sans); text-align:right; padding-right:3px }
+.depth:hover strong,.depth:hover b,.depth:hover em { color:var(--red) }
+.depth.on { background:var(--mist) }
+.all { display:block; padding:1rem 0; font-weight:650 }
+.other { padding:50px 0; gap:32px; flex-wrap:wrap; justify-content:center }
+.aside,.danger { padding:1.03rem 1.33rem; border-left:3px solid #6c91a2; background:var(--mist);
+                 margin:1.3rem 0; border-radius:0 6px 6px 0 }
+.paths .aside { margin-bottom:0 }
+.aside strong,.danger strong { display:inline-block; margin-right:.25rem }
+.danger { border-color:var(--red); background:#f7e9e4; color:#77352c }
+.danger strong { color:var(--dark-red) }
+.aside a,.danger a,.leaf p a,.leaf li a { border-bottom:1px solid; font-weight:600 }
+footer { background:#e5edef; border-top:1px solid var(--hair); padding:39px 0 41px; font-size:.88rem }
+footer b { color:var(--strong); font-size:1rem }
+footer p { color:var(--mute); margin-top:3px }
+footer .wrap { display:flex; gap:24px; justify-content:space-between; flex-wrap:wrap }
+.footLinks { align-self:flex-start; flex-wrap:wrap; gap:12px 24px; font-size:.95rem }
+/* Chapter navigation */
+.reader { display:grid; grid-template-columns:216px minmax(0,838px); justify-content:start;
+          gap:clamp(32px,5vw,83px); padding:42px 0 60px }
+.toc { position:sticky; top:calc(var(--bar) + 16px); align-self:start;
+       max-height:calc(100dvh - var(--bar) - 38px); overflow-y:auto; scrollbar-width:thin;
+       border-right:1px solid var(--hair); padding-right:18px }
+.toc a { display:flex; align-items:center; min-height:39px; padding:.42rem .8rem;
+         border-radius:6px; font-size:.94rem; color:var(--ink); line-height:1.45 }
+.toc .cap { font-size:1.09rem; font-weight:700; color:var(--strong); margin-bottom:9px }
+.toc i { min-width:22px; text-align:left; margin-right:11px; font-size:1.01rem }
+.toc [aria-current] { color:var(--blue); font-weight:700; background:var(--mist) }
+.toc [aria-current] i { color:var(--red) }
+.toc b { margin-left:auto; color:var(--blue) }
+.toc>span { display:block; margin:14px 0 5px; padding:0 .8rem; color:var(--mute); font-size:.77rem;
+            letter-spacing:.15em }
+.paper { min-width:0 }
+.crumbs { margin:2px 0 29px; gap:11px; font-size:.9rem; color:var(--mute); flex-wrap:wrap;
+          padding:0 0 12px; border-bottom:1px solid var(--hair) }
+#saveNote { margin-left:auto; font-size:.8rem }
+#openMenu { display:none; color:var(--blue); font-weight:650 }
+.leaf { line-height:1.94; letter-spacing:.02em; font-size:1.05rem; text-wrap:pretty }
+.leaf+.leaf { margin-top:60px }
+.reading .leaf+.leaf { margin:0 }
+/* Keep the chapter chooser in view when a fragment opens a chapter on page load. */
+.reading .leaf { scroll-margin-top:166px }
+.leaf h2 { margin:12px 0 22px; font-size:clamp(1.98rem,3.33vw,2.8rem); letter-spacing:.015em }
+.leaf h3 { margin:2.32rem 0 1rem }
+.leaf h3::before { content:""; display:inline-block; width:19px; height:3px; vertical-align:middle;
+                   background:var(--red); margin-right:12px }
+.leaf p,.leaf ol { margin:1rem 0 }
+.leaf h2+p { font-size:1.1rem }
+.leaf p strong,.leaf li strong { color:#89392d }
+.leaf ol { padding-left:1.8em }
+.leaf li { padding-left:.38em; margin-bottom:.65em }
+.leaf li::marker { font-weight:700; color:var(--blue); font-family:var(--num) }
+.pair,.photos,.formulae,.line { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
+.pair { padding:17px 21px; border:1px solid var(--line); border-radius:8px; margin:1.52rem 0 }
+.pair span { color:var(--mute); font-size:.84rem }
+.pair span+span { border-left:1px solid var(--hair); padding-left:22px }
+.pair b { display:block; font-size:1rem; color:var(--strong); line-height:1.5 }
+.photos,.formulae { margin:1.65rem 0 }
+figure:only-child { grid-column:1/-1 }
+.zoom { display:block; cursor:zoom-in; width:100%; position:relative }
+.zoom img { display:block; border-radius:8px; width:100%; height:auto; background:#d3dde2 }
+.zoom:after { content:"⤢"; position:absolute; right:10px; bottom:10px; background:#102d3fc7;
+              color:white; line-height:1.6rem; padding:0 6px; border-radius:5px }
+.zoom:hover:after { background:var(--red) }
+figcaption { font-size:.91rem; line-height:1.62; margin-top:7px; color:var(--mute); letter-spacing:0 }
+.tick { cursor:pointer; font-size:.97rem; display:flex; align-items:flex-start; gap:13px;
+        line-height:1.75; padding:12px 2px; border-bottom:1px solid var(--hair) }
+.tick:has(input:checked) { color:var(--mute) }
+.pager { display:flex; margin-top:48px; padding-top:19px; gap:24px; justify-content:space-between;
+         font-weight:600; border-top:1px solid var(--line); font-size:1rem }
+.pager a:last-child { text-align:right }
+table { border-collapse:collapse; width:100%; text-align:left; font-size:.95rem }
+caption { text-align:left; font-weight:650; font-size:1rem; margin-bottom:.75rem }
+td,th { border-bottom:1px solid var(--hair); padding:.45rem .82rem }
+thead th { background:var(--mist) }
+.strains { margin-top:1.3rem; border-top:1px solid var(--line) }
+.strains a { display:grid; grid-template-columns:165px 1fr; align-items:center; gap:12px;
+            padding:12px 2px; line-height:1.55; border-bottom:1px solid var(--hair); font-size:1rem }
+.strains span { color:var(--ink) }
+.find,.animal { border-bottom:1px solid var(--hair); padding:1.4rem 0 }
+.find { display:flex; gap:21px; align-items:flex-start }
+.find img { width:48px; height:48px; margin:6px 0 }
+.find span,.animal span,.animal small,.recipe>span { font:normal .88rem/1.57 var(--sans); color:var(--mute) }
+.find p,.animal p { font-size:1rem; margin:.34rem 0 0 }
+.animal h3 { font-size:1.28rem; margin:.24rem 0; font-family:var(--sans) }
+.animal h3:before,.tools h3:before { display:none }
+.animal h3:focus,.find h4:focus { outline:2px solid transparent;
+  background:var(--mist); box-shadow:-5px 0 0 var(--red); padding-left:8px }
+.noteLink { display:flex; align-items:center; gap:.2rem 1.1rem; flex-wrap:wrap; margin-top:.46rem }
+.noteLink a { font:600 .9rem/1.6 var(--sans); padding:.3rem 0; text-decoration:underline;
+  text-decoration-color:var(--line); text-underline-offset:4px }
+.noteLink a:hover { text-decoration-color:currentColor }
+.animal small { padding-left:15px; letter-spacing:0; display:inline-block }
+/* Materials and field tools */
+.tools { background:var(--mist); padding:24px 26px; border-radius:10px; margin:1.55rem 0;
+         font-size:1rem; letter-spacing:0 }
+.tools h3 { margin:0 0 1.1rem; font-size:1.32rem }
+.tools p:last-child { margin-bottom:0 }
+.line { margin:0 0 1rem }
+.line label,.tools label { font-weight:600; font-size:.94rem }
+.tools :is(input,select) { margin-top:.18rem; font-weight:400; font-size:1rem }
+.tools output { display:block; color:var(--strong); font-weight:650; margin-top:1.1rem; line-height:1.63 }
+.tools .shortage { color:var(--dark-red) }
+#artifact { margin-top:1.4rem; border-top:1px solid var(--line); padding-top:1.2rem }
+#digest,code { font:.87rem/1.6 var(--num); letter-spacing:0 }
+#copied { margin-left:.75rem; font-size:.9rem }
+.filter { display:flex; flex-wrap:wrap; gap:8px; margin:.92rem 0 }
+.filter button,.low { padding:.52em .95em; color:var(--blue); background:var(--white); line-height:1.45;
+                      font-weight:550; border-radius:6px; border:1px solid var(--line); font-size:.92rem }
+.filter button[aria-pressed=true],.filter button:hover,.low:hover { background:var(--blue); color:white; border-color:var(--blue) }
+#copy { margin-top:1rem }
+#more { display:block; margin:1.7rem auto 0; min-width:162px }
+.recipe { border-radius:9px; padding:18px 20px 20px; background:var(--white); border:1px solid var(--hair) }
+.recipe h4 { line-height:1.5 }
+.recipe h4 small { color:var(--mute); font-family:var(--num); white-space:nowrap }
+.squares,.ingredients { margin-top:9px; gap:4px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+.squares span,.ingredients span { font-size:.84rem; line-height:1.36; letter-spacing:0; display:grid;
+                                 place-items:center; padding:7px 4px; min-height:43px; text-align:center;
+                                 background:#e6eff2; border-radius:4px }
+.squares span:empty { background:#f2f0ea }
+.ingredients { display:flex; flex-wrap:wrap }
+.ingredients span { padding:7px .76rem; min-height:37px }
+/* Search and photos */
+dialog { border-radius:12px; color:var(--ink); background:var(--paper); border:1px solid var(--hair);
+         padding:23px 27px 26px; max-width:min(94vw,690px); width:100%; max-height:90dvh; overscroll-behavior:contain;
+         box-shadow:0 20px 60px #09233842 }
+dialog::backdrop { background:#102b3ac4 }
+body:has(dialog[open]) { overflow:hidden }
+.dbar { gap:18px; margin-bottom:16px; justify-content:space-between }
+.dbar h2 { font-size:1.42rem }
+.dbar button { color:var(--blue); padding:7px 0; min-height:40px }
+.dbar button:hover { color:var(--red) }
+.close { margin-left:auto }
+#hits { margin:12px 0 }
+#results { max-height:min(51dvh,540px); min-height:12rem; overflow-y:auto; overscroll-behavior:contain }
+#results a { display:block; padding:13px 6px; border-bottom:1px solid var(--hair) }
+#results a:focus { outline-offset:-3px }
+#results a:hover { background:var(--mist) }
+#results span { display:block; font-size:.91rem; color:var(--mute); margin-top:2px; line-height:1.5 }
+#picture { width:fit-content; min-width:min(460px,95vw); max-width:min(96vw,1640px); max-height:96dvh;
+           padding:12px 18px 16px; background:#172d3a; border-color:#446072; color:#faf9f4 }
+#picture .dbar { margin-bottom:10px }
+#picture .dbar button { color:white; font-size:.94rem }
+#picture button:hover { color:#b8dde9 }
+#stage { overflow:auto; max-height:73dvh; background:#0d1c27; overscroll-behavior:contain }
+#large { width:100%; max-height:73dvh; margin:auto; object-fit:contain; cursor:zoom-in }
+#stage.magnify #large { max-height:none; max-width:none; width:auto; min-width:135%; cursor:zoom-out }
+#caption { font-size:.92rem; max-width:64rem; margin-top:13px; line-height:1.62 }
+#number { font: .93rem var(--num) }
+html:not(.reading) :is(.searchBtn,.atY,.estimate,.filter,#more,.findbox) { display:none }
+@media (min-width:1600px) {
+  .hero .wrap { padding:105px 0 }
+}
+@media (max-width:1100px) {
+  .wrap { width:calc(100% - 68px) }
+  .wordmark { margin-right:0 }
+  .quick a { padding:0 25px; gap:15px }
+  .quick i { display:none }
+  .reader { grid-template-columns:186px minmax(0,1fr); gap:35px }
+  .recipe { padding:15px }
+  .toc a { padding:.45rem .59rem }
+}
+@media (max-width:940px) {
+  :root { --bar:66px }
+  .wrap { width:calc(100% - 52px) }
+  .tabs { display:none }
+  .quick a { padding:0 18px; gap:12px }
+  .quick small { font-size:.82rem }
+  .quick .pixel { width:35px; height:35px }
+  .contents { grid-template-columns:minmax(180px,.31fr) minmax(0,.69fr); gap:31px; margin-top:42px }
+  .depth { grid-template-columns:34px 1fr auto 17px; gap:9px }
+  .depth span { font-size:.82rem }
+  .reader { display:block; max-width:780px; padding-top:24px }
+  .reading #openMenu { display:block; margin-left:auto; padding:.4rem 0 }
+  .reading .toc { display:none; position:fixed; inset:var(--bar) 0 auto; z-index:4; background:var(--white);
+                  padding:13px 22px 24px; max-height:calc(90dvh - var(--bar)); box-shadow:0 13px 22px #1b384228 }
+  .reading .toc.open { display:grid; grid-template-columns:1fr 1fr }
+  .toc>span,.toc .cap { grid-column:1/-1 }
+  #saveNote { order:4; margin:0; width:100% }
+  #saveNote:empty { display:none }
+  .crumbs { row-gap:3px; margin-bottom:23px }
+}
+@media (max-width:740px) {
+  :root { --bar:62px }
+  .wrap { width:calc(100% - 40px) }
+  .hero .wrap { padding:65px 0 69px }
+  .hero:before { background:linear-gradient(90deg,#142f41db,#20445c8a 65%,#19446045) }
+  .hero .wide { object-position:59% center }
+  .hero p { font-size:1.02rem }
+  .heroLinks { margin-top:25px }
+  .stamp { font-size:.71rem; bottom:10px; right:20px }
+  .contents { display:block }
+  .map { height:185px; margin-bottom:30px }
+  .map>img { object-position:center 21% }
+  .map:before { background:linear-gradient(0deg,#0d273dbd,transparent 70%) }
+  .map>div { left:22px; bottom:17px; gap:2px }
+  .quick { padding:20px 0 }
+  .quick a { justify-content:center; display:flex; flex-direction:column; gap:7px; padding:0 6px; text-align:center }
+  .quick b { font-size:.95rem; letter-spacing:0 }
+  .quick small { display:none }
+  .quick .pixel { width:34px; height:34px }
+  .depth { grid-template-columns:39px minmax(0,1fr) auto 18px }
+  .other { padding:36px 0; gap:13px 23px; font-size:.94rem }
+  .pair,.photos,.formulae,.line { gap:12px }
+  .formulae { grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)) }
+  .recipe:only-child { max-width:390px }
+  .tools { padding:17px }
+  h3 { font-size:1.34rem }
+  .crumbs { margin-bottom:23px }
+  footer { padding:28px 0 }
+}
+@media (max-width:555px) {
+  .searchBtn span,.searchBtn kbd,.get span { display:none }
+  .wordmark { gap:6px }
+  .wordmark img { width:30px; height:30px }
+  .wordmark b { font-size:1.18rem }
+  .wordmark small { font-size:.5rem; margin-top:2px }
+  .bar { gap:11px }
+  .get { padding:.61rem .83rem }
+  .searchBtn { padding:.57rem }
+  .hero .wrap { padding:79px 0 68px }
+  .hero .wide { object-position:56% center }
+  .hero:before { background:linear-gradient(0deg,#0d2434ee 0%,#102e40b5 46%,#122f4082 74%,#13344624) }
+  .hero p { font-size:.96rem; max-width:24em; letter-spacing:.012em }
+  h1 { font-size:clamp(2.3rem,9.65vw,3.05rem); margin:.95rem 0 .7rem }
+  .kicker { font-size:.68rem; gap:10px; letter-spacing:.14em }
+  .kicker i { width:22px }
+  .stamp { padding:3px 7px; font-size:.72rem }
+  .heroLinks { gap:11px }
+  .heroLinks a { font-size:.93rem; padding:.78rem 1rem }
+  .contents { margin-top:28px }
+  .map { height:156px; margin-bottom:24px }
+  .depth { grid-template-columns:30px 1fr auto; gap:1px 11px; padding:14px 0 }
+  .depth div { display:contents }
+  .depth span { grid-column:3; grid-row:1 }
+  .depth small { grid-column:2/-1; font-size:.85rem; margin:0 }
+  .depth em { display:none }
+  .depth b { font-size:1.1rem }
+  .atY { flex-wrap:wrap; padding:11px; gap:9px }
+  .atY input { width:91px }
+  .atY a { font-size:.89rem }
+  .photos { grid-template-columns:1fr; row-gap:20px }
+  .line { grid-template-columns:1fr }
+  .aside,.danger { padding:.82rem .98rem }
+  .pair { padding:12px 14px }
+  .pair span+span { padding-left:13px }
+  .leaf,.leaf h2+p { font-size:1rem; line-height:1.88 }
+  .leaf h2 { font-size:1.83rem; margin-bottom:18px }
+  .leaf h3 { margin-top:1.8rem }
+  .tools h3 { margin-top:0 }
+  .animal h3 { margin:.23rem 0 }
+  .strains a { grid-template-columns:1fr; gap:3px }
+  .find { gap:15px }
+  .find img { width:40px; height:40px }
+  .animal small { display:block; padding-left:0; margin-top:3px }
+  .pager { gap:17px; font-size:.94rem }
+  .reader { padding:17px 0 36px }
+  .reading .toc.open { padding:12px 8px 16px }
+  .toc a { font-size:.9rem }
+  td,th { padding:.4rem .33rem; font-size:.82rem }
+  dialog,#picture { padding:12px }
+  #picture .dbar { gap:10px }
+  #picture .dbar button,#number { font-size:.86rem }
+}
+@media (max-width:370px) {
+  .wrap { width:calc(100% - 28px) }
+  .atY a { width:100%; margin:.19rem 0 0 }
+  .depth { gap:1px 7px }
+  .heroLinks a { padding:.73rem .82rem }
+  .bar { gap:5px }
+  .quick b { font-size:.88rem }
+  .toc i { margin-right:6px }
+  .quick a { padding:0 3px }
+  .crumbs { gap:3px 7px }
+}
+/* A short shopping list, folded so the first recipe stays in view. */
+#provisions { margin:1.15rem 0 1.4rem; padding:.8rem 1.25rem; color:var(--ink); background:var(--mist);
+              border-radius:9px; font-size:.98rem; letter-spacing:0; line-height:1.7 }
+#provisions summary { color:var(--blue); cursor:pointer; font-weight:650 }
+#provisions summary::marker { color:var(--red) }
+#provisions summary:hover { color:var(--dark-red) }
+.packing { padding-top:1rem; margin-top:.7rem; border-top:1px solid var(--line) }
+.packing select { margin:.38rem 0 .8rem; font-size:1rem }
+.packing .have,.packing label { display:flex; align-items:center; gap:8px }
+.packing .have { flex-wrap:wrap; gap:12px 24px }
+.packing .have label { font-size:.93rem; cursor:pointer }
+.packing .have input { margin:0; width:18px; height:18px }
+.packing h4 { color:var(--strong); margin:1.15rem 0 .6rem }
+.packing ul { margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr)); gap:.4rem }
+.packing li { margin:0; padding:.33rem .68rem; border:1px solid #dce5e6; background:var(--white); color:var(--strong);
+              border-radius:5px; display:flex; gap:6px; align-items:center; font-size:.94rem }
+.packing li b { margin-left:auto; white-space:pre; font:600 .91rem var(--num); color:var(--dark-red) }
+.packing li small { color:var(--blue); font-size:.88rem }
+.packing p { font-size:.95rem; margin:.58rem 0 }
+.packing .packFine { color:var(--mute); font-size:.9rem; padding-top:.65rem; border-top:1px solid var(--line) }
+#localPack { grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr)) }
+html:not(.reading) #provisions { display:none }
+@media (max-width:560px) {
+  #provisions { padding:.8rem; font-size:.93rem }
+  .packing .have { display:grid; gap:14px }
+  .packing .have label { min-height:26px }
+  .packing ul { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .packing li { font-size:.89rem; padding:.36rem .5rem; gap:4px }
+  .packing select { font-size:.91rem }
+}
+/* Two slices of the saved tour world. */
+#seeCuts { display:inline-flex; margin:.8rem 0 0; font-weight:650; font-size:.97rem }
+.survey { margin:1.6rem 0 2rem; font:1rem/1.55 var(--sans); letter-spacing:0 }
+.survey button { font-weight:600; font-size:.94rem }
+.lineUp,.axes,.compass,.slabName,.cutLegend,#surveyRead { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.lineUp { gap:16px; margin-bottom:1rem; flex-wrap:wrap }
+#compassLine { font-size:.94rem; color:var(--mute) }
+.survey .axes { border-radius:8px; border:1px solid var(--line); background:var(--white); padding:3px; gap:2px }
+.survey .axes button { min-height:38px; padding:.45rem .82rem; border-radius:5px; flex:1 1 auto }
+.survey .axes button[aria-pressed=true] { color:var(--white); background:var(--blue) }
+.atlasGrid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(265px,1fr); gap:clamp(.9rem,2vw,1.8rem); align-items:start }
+.profileWrap { display:grid; grid-template-columns:minmax(0,1fr) 4.9rem; align-items:stretch }
+.profilePic { position:relative; min-width:0; align-self:start; background:var(--mist) }
+.survey canvas { width:100%; height:auto; display:block; image-rendering:pixelated }
+#profileMap { cursor:crosshair; aspect-ratio:4 / 7 }
+#profileMap:focus-visible { outline:3px solid var(--blue); outline-offset:3px }
+#aimColumn,#aimRow,#aimRing,.loupe::after { position:absolute; pointer-events:none; z-index:1 }
+#aimColumn,#aimRow { background:#fff4d9a6; box-shadow:0 0 1px #15293687 }
+#aimColumn { top:0; bottom:0; width:1px }
+#aimRow { left:0; right:0; height:1px }
+#aimRing,.loupe::after { width:14px; height:14px; border:2px solid #e75138; border-radius:50%;
+                         box-shadow:0 0 0 1.5px var(--white),0 1px 5px #2e1117bd; transform:translate(-50%,-50%) }
+#probeBands { display:grid; grid-template-rows:repeat(7,1fr) }
+#probeBands button { display:flex; align-items:center; flex-direction:column; justify-content:center; line-height:1.42; gap:.15rem;
+                     border-top:1px solid var(--line); color:var(--blue); background:var(--mist) }
+#probeBands button:last-child { border-bottom:1px solid var(--line) }
+#probeBands button[aria-pressed=true] { color:var(--white); background:var(--dark-red); border-top-color:var(--dark-red) }
+#probeBands b { font:700 1.1rem/1.12 var(--serif) }
+#probeBands small { font-size:.84rem; font-weight:500 }
+#probeBands button:hover:not([aria-pressed=true]) { background:#dae9ee; color:var(--dark-red) }
+.surveyNotes { display:grid; min-width:0; grid-template-columns:minmax(0,1fr); gap:.8rem }
+.focusGroup { background:var(--white); padding:12px; border:1px solid var(--line); border-radius:9px }
+#surveyRead { flex-wrap:wrap; margin:0 .05rem .65rem; gap:2px 10px }
+#sampleName { font:700 1.24rem/1.35 var(--serif); color:var(--strong) }
+#samplePosition,.slabName { color:var(--mute); font:.88rem/1.5 var(--num) }
+#samplePosition { white-space:pre }
+.loupe { position:relative; overflow:hidden }
+.loupe::after { content:""; top:50%; left:50%; border-radius:1px; width:calc(100% / 49 + 2px); height:calc(100% / 23 + 2px) }
+.slabName { margin-top:.5rem; align-items:baseline; flex-wrap:wrap; gap:0 8px; font-size:.79rem }
+.slabName small { font:inherit }
+.slabName code { font:inherit; letter-spacing:-.03em }
+.cutNumbers { display:grid; grid-template-columns:1fr 1fr; gap:.88rem }
+.cutNumbers label { display:flex; align-items:center; gap:.65rem; padding-left:.1rem; font:650 1rem var(--num) }
+.cutNumbers input { padding:.48rem .7rem; font:1rem var(--num) }
+.sectionRoute { color:var(--dark-red); justify-self:start; font-weight:650; border-bottom:1px solid #c99888 }
+.survey .compare { margin-top:.25rem; padding:1rem; background:var(--mist); border-radius:9px }
+.compare b { color:var(--strong); font:700 1.1rem var(--serif) }
+.compare .axes { margin:.65rem 0 }
+.compare .axes button { padding:.4rem 3px; font-size:.87rem }
+.columnReading { color:var(--ink); line-height:1.7; font-size:.93rem; font-variant-numeric:tabular-nums }
+.cutLegend { margin-top:1.05rem; justify-content:start; flex-wrap:wrap; gap:.48rem 1.2rem; font-size:.89rem }
+.cutLegend span::before { content:""; display:inline-block; width:.9em; height:.9em; margin-right:.38rem; border-radius:3px;
+                          vertical-align:-.05em; box-shadow:inset 0 0 0 1px #50616b45; background:#50616b }
+.cutLegend span:nth-child(1)::before { background:linear-gradient(#ffefcd,#afd5df,#cba1b8) }
+.cutLegend span:nth-child(3)::before { background:#71977e }
+.cutLegend span:nth-child(4)::before { background:#287c9c }
+.cutLegend span:nth-child(5)::before { background:#eaf7fe }
+.cutLegend span:nth-child(6)::before { background:#b38458 }
+.sampleCredit { display:block; margin-top:.72rem; color:var(--mute); font-size:.86rem }
+html:not(.reading) :is(#seeCuts,.survey) { display:none }
+@media (min-width:691px) {
+  .surveyNotes { position:sticky; top:calc(var(--bar) + 22px) }
+}
+@media (max-width:690px) {
+  .atlasGrid { grid-template-columns:minmax(0,1fr) }
+  .profileWrap { width:100%; max-width:440px; margin:auto }
+  #compassLine { font-size:.86rem }
+  .lineUp { gap:10px }
+  .survey .axes button { padding:.42rem .7rem }
+}
+@media (max-width:380px) {
+  .profileWrap { grid-template-columns:minmax(0,1fr) 3rem }
+  #probeBands small { display:none }
+  .survey .compare { padding:12px }
+  .compare .axes button { padding:.4rem 1px }
+  #compassLine { font-size:.76rem; letter-spacing:-.04em }
+  .lineUp .axes button { padding:.36rem .45rem; font-size:.87rem }
+}
+@media print {
+  #seeCuts,.survey .axes,.cutNumbers,.sectionRoute { display:none }
+  .surveyNotes { position:static }
+  .survey { break-inside:avoid }
+  :root { --bar:0px }
+  body { color:#1a2730; background:white; font-size:11pt }
+  body:has(dialog[open]) { overflow:visible }
+  .head,.toc,footer,.other,.pager,.heroLinks,.stamp,.crumbs,.quick,.zoom:after,.filter,
+  .atY,.estimate,.findbox,#more,#picker button,dialog[open],#picture,#search,.skip { display:none!important }
+  .wrap { width:100%; max-width:none }
+  .hero,.hero h1,.hero p,.kicker { color:#183848; background:white; text-shadow:none }
+  .hero .wide,.map,.hero:before { display:none }
+  .hero .wrap { padding:0 }
+  .contents { display:block; margin:20px 0 0 }
+  .depth { display:flex; gap:8px; padding:6px 0 }
+  .depth small { display:inline; margin-left:1rem }
+  .depth span { margin-left:auto }
+  .depth em { display:none }
+  .reader,.reader[hidden],article.leaf[hidden],.animal[hidden] { display:block!important }
+  .leaf { break-before:page; font-size:11.5pt; line-height:1.65 }
+  h2,h3,h4,.eyebrow { break-after:avoid }
+  .photos,figure,.recipe,.pair,.find,.animal,table { break-inside:avoid }
+  .photos { grid-template-columns:repeat(2,1fr) }
+}
+
+/* Field notes and the appraisal record */
+.recordBar,.recordLine { display:flex; gap:.3rem 1.2rem; flex-wrap:wrap; align-items:center;
+                         justify-content:space-between; font:500 .94rem/1.58 var(--sans) }
+.recordBar { padding:.56rem .9rem; color:var(--blue); background:var(--mist); border-radius:7px; margin:1rem 0 .52rem }
+.recordBar span { font-size:.91rem; font-variant-numeric:tabular-nums }
+.recordBar label,.mark { display:inline-flex; align-items:center; gap:.52rem; min-height:40px; cursor:pointer }
+.recordBar input,.mark input { width:18px; height:18px; margin:0; accent-color:var(--red); flex:none }
+.recordLine { margin-top:.52rem }
+.recordLine .noteLink { margin-top:0 }
+.mark { color:var(--blue) }
+.mark:has(:checked) { color:var(--dark-red) }
+.animal .onTrail { margin:.42rem 0; font-weight:500 }
+.animal .onTrail a { color:var(--blue); font-weight:700; text-underline-offset:.24em; text-decoration-color:var(--line) }
+.animal .onTrail a:hover { text-decoration-color:currentColor }
+.allMarked { color:var(--blue); padding:1.2rem 0 }
+html:not(.reading) .recordBar { display:none }
+@media print {
+  .recordBar,.allMarked { display:none!important }
+  .find[hidden],h3[data-relic-pair][hidden] { display:flex!important }
+}
+
+.fieldSteps { margin:.45rem 0 1.25rem; font-size:.98rem }
+.fieldSteps summary { font:650 1rem/1.7 var(--sans); cursor:pointer; color:var(--blue); padding:.3rem 0 }
+.fieldSteps summary::marker { color:var(--red) }
+.plateGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(45%,123px),1fr));
+             gap:1.05rem .85rem; margin:1.5rem 0 2.4rem }
+.plateGrid:empty,.plateGrid:not(:has(.plateTile:not([hidden]))) { display:none }
+.plateTile { min-width:0; text-align:center; font:550 .94rem/1.48 var(--sans); color:var(--strong) }
+.plateTile b { font-weight:600 }
+.plateTile.noted b::before { content:'✓ '; color:var(--red) }
+.sampleWindow { position:relative; display:block; margin:0 0 .4rem; border:1px solid var(--line); border-radius:8px;
+               overflow:hidden; aspect-ratio:190/158; background:var(--mist) }
+.plateTile:hover .sampleWindow,.plateTile:focus-visible .sampleWindow { outline:2px solid var(--red); outline-offset:2px }
+.plateTile:hover { color:var(--dark-red) }
+@media(max-width:580px) { .plateGrid { gap:.82rem .55rem; grid-template-columns:repeat(auto-fill,minmax(min(44%,100px),1fr)) }
+                           .plateTile { font-size:.88rem } }
+@media print { .plateGrid { display:none } }
+
+/* Reveal the model window in the original 1280 x 720 game screenshot.
+ * Keep the full screenshot as the button image so zoom opens the actual page. */
+.animal { display:flow-root }
+.zoom.specimen { border:1px solid var(--line); border-radius:8px; overflow:hidden;
+                 aspect-ratio:190 / 158; width:clamp(136px,15vw,190px); float:right;
+                 padding:0; margin:.28rem 0 .52rem 1.24rem; background:var(--mist) }
+.sampleWindow img,.zoom.specimen img { position:absolute; top:0; left:0; width:673.684211%; height:auto; max-width:none;
+                     border-radius:0; transform:translate(-45.625%,-30.555556%) }
+.zoom.specimen:after { right:5px; bottom:5px; padding:0 4px; font-size:.81rem; line-height:1.28rem }
+.recordLine { clear:both }
+@media(max-width:580px) {
+  .zoom.specimen { width:clamp(96px,29vw,136px); margin:.18rem 0 .44rem .78rem }
+  .zoom.specimen:after { right:3px; bottom:3px; padding:0 3px; font-size:.7rem; line-height:1rem }
+  .animal h3 { min-height:3.2rem }
+}
+</style>
+<script>document.documentElement.classList.add('reading')</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="head">
+  <div class="bar wrap">
+    <a class="wordmark" href="#home"><img class="pixel" alt="" aria-hidden="true" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABnElEQVR42u2XsUrEQBRF9ycstrBRG8FGsNBSsBT0E2y3thBrv8F/sNPC2sZ2K0GE/QI7sRAb4ckL3HBzeRMnyWTTGLhkZzZ598ybmcdkNvu/Mq6N+bZNYgqd7B4Zt0cHhSlkb9eNNowYynUw3zPtG2TuxiqGcEPX++VNQ+gHUC+A56vDhil+e7+3I+MUSCcIALC59uWYQ/fHF/kQPHqMlOc7Grk9PtQ63dopC6EZgLl9vtbmbur6vt2vhLbCZE+HZgGZ8LuOno1VCpGdBd4FDNEGYD9Ls9WiCg6Al/PNfgBRHUit/BpgtaimBXt/MEBUCf1lD8LmbuJmWnxc/h9D+LudIQCCBWRfT8k1wOZFMqDmCKAAGCkg0C4yBWz+cXcWTgNDqHnv9EfmAEhBAETrAJtnb0M2QpVjCATViqfFB891qgGRuUszwcGj0lvEnO9QNB0pDUp7W2CF0J3S+TwAADZPjQ6BHaDYiQgv65wrBI8qCt77TKgZaIMY5YT81+pH/6jH8xyI0b8P2iDW9nHCK3gyCIWZxHzyb8N1Xb8ipEswOantvAAAAABJRU5ErkJggg=="><span><b>来自深渊</b><small lang="en">MADE IN ABYSS</small></span></a>
+    <nav class="tabs" aria-label="常用页面">
+        <a href="#kit">入门</a><a href="#rim">七层路线</a><a href="#climb">回程</a>
+        <a href="index.html#recipes">配方</a><a href="canon.html">设定对照</a>
+    </nav>
+    <button class="searchBtn" type="button" aria-label="搜索手记" title="搜索手记">
+      <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+      <span>搜索</span><kbd>/</kbd>
+    </button>
+    <a class="action get" href="https://github.com/powchan/Made-in-Abyss/releases/latest"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载<span>最新版</span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div data-page="home" id="home">
+  <section class="hero">
+    <img class="wide" src="assets/rim.a3fff1f4ad88.jpg" alt="清晨，城镇沿着大穴层叠的岩壁展开，井下云雾未散。非官方示意插画。">
+    <div class="wrap">
+      <div class="kicker"><i></i> MINECRAFT JAVA <span> / </span> 入门手册</div>
+      <h1>探窟入门手册</h1>
+      <p>先走到吊篮底，带一颗太阳玉回家。</p>
+      <div class="heroLinks"><a class="action" href="#kit">第一次进井 <span>→</span></a><a class="light" href="#climb">查回程代价</a></div>
+    </div>
+    <a class="stamp" href="https://github.com/powchan/Made-in-Abyss/releases/latest">v2.2.0-beta.5　·　下载最新版 ↗</a>
+  </section>
+  <div class="quick wrap">
+    <a href="index.html#recipes"><img class="pixel" alt="" aria-hidden="true" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABf0lEQVR42sWXPU4DMRCFt+UAFNRUqWmgT89hKBA1l+EA1DQUHCEXSEGqFIgSGY2UFz2/jDc7Xnuz0ihex+vveWb8Nwwdnuub2zQs/RgUtl49JH5fBG5QWNq8ZO9dRTDcwGpdRbDLP5/vMyjKVl8tQD/iuHKsGThWF4an7fsJ0Gz/9piZxls9E/YC4DAPWjJNxnnwtDuWPdjV6s6tBzQ8+hM47FBnQDYbodaZgO+nVzc0szygoJIAg0NA1Qw4ZjDlgAdSAQCbWb2GI+QBJB2PvCRC4WYcjnAOcMZHXK7wKhHnBCjY2l5EALdBli8uIP1+ZAuNBw8J4KUTcN7VGI426BwAzhX+bvKCNMUDXz9/2Sqn8K4hMDgEQATKTQVwGDwBLMR+x2ZLaD+IClC4t05UbUieiDFwSUT1WUAz3Tr14GN7hM6Qqg0JHURcziOffR6ECANP3RuawEuegOmJSP9vAvfO/R7IAze/B+ip2FuI9FTc/f7n3QEXv5Re5Bbc+vkHCbq9y+CnHhoAAAAASUVORK5CYII="><span><b>怎么合成</b><small>按成品或原料查配方</small></span><i>→</i></a>
+    <a href="index.html#life"><img class="pixel" alt="" aria-hidden="true" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABOElEQVR42uWXPQ7CMAyFewmEmDvTETEihMSIENwF9QKchVPAwMAReggGJuaiVDhy0jpxnKaiotIbmqZ5Xyznx1k29mcyy2vQ4IZKh2KulQTGZUiprko5iMTQNgcFRQU64QHEel8720kIPNPXZdcMMF2ttfL90SvDHPRtU9/P20JHxAugFArQgkDmLADVwaBHUt+CIZA5G8AlLgBA2G1JAOzZUrNPlgMSgE6IUQG4TFz9vADcVUABKOhoAE4S2gNDxLCSAtiiAIJyAOdBSBI223ZVGubwPggADjOYi1aBBIBzKgYtQ8lZ0FsEYpLQNqP2BwzQguj7MHpsFlosAGkS/g9A12bjEgZQ7/fT0g/AyYX6eWMJA+D/WTdk15VcAhBVrITWBtDfBuitOqIM8QyTAFBV088UrDHPB6MsK/fiO0XCAAAAAElFTkSuQmCC"><span><b>生物志</b><small>在哪里遇见，怎么应对</small></span><i>→</i></a>
+    <a href="canon.html"><img class="pixel" alt="" aria-hidden="true" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApUlEQVR42mNgGAigImvwH4RxSiLT2ORPVXj9//9xF6YhIIG+wGCwBDYFMM1YXUBIM7oBWJ0G0vh2WwaGDTA+Njm4ApAkOkbWiE0OxVkgQfWAlP+WHe1gGsQHieOTAxsCswEk8frLc7Ciylv74ArxycENAJkGkoQpgLFhLsAlh2IAyFRkBSA+zABccigGICtE1oxPDiMg0TEsFnDJYU3fyJgYuYEHAOhXUKMirhuvAAAAAElFTkSuQmCC"><span><b>原作与改编</b><small>按层对照出处和待核项</small></span><i>→</i></a>
+  </div>
+  <div class="contents wrap">
+    <div class="map"><img src="assets/descent.aa2bf741c4e4.jpg" loading="lazy" width="770" height="2041" alt="大穴纵剖面同人插画，仅作示意，游戏高度请看右侧。">
+      <div><span lang="en">THE ABYSS</span><small>大穴纵剖面 · 示意</small></div>
+    </div>
+    <section class="paths">
+       <div class="eyebrow">ROUTE BOOK　/　探窟路线</div>
+       <h2>先下到吊篮</h2>
+       <p>从街道尽头的木桥下去，到了吊篮往左拐。另一头的水车和树洞，等手里有了太阳玉再慢慢逛。</p>
+
+       <div class="rows"><a class="depth" data-layer="0" href="#rim">
+<b>Ⅰ</b><div><strong>深渊边缘</strong><small>奥斯、树居化石群、埋葬塔</small></div>
+<span>Y 287 ～ 192</span><em>↗</em></a><a class="all" href="index.html#forest">下一趟去倒悬林，打开七层完整 Wiki →</a></div>
+       <p class="muted">游戏里一层高 96 格。Y 是脚下坐标，不能拿它换算原作的米数。跨层不传送，自己修的桥和绳都能留下。</p>
+       <div class="aside"><strong>准备去六层的先看这里</strong><br>只把遗物放进背包，不能保你活着回来。<a href="#climb">查手里的遗物和越层次数 →</a></div>
+    </section>
+  </div>
+  <div class="other wrap"><a href="index.html">翻开七层完整 Wiki ↗</a><a href="https://github.com/powchan/Made-in-Abyss/releases/download/v2.2.0-beta.5/Made-in-Abyss-2.2.0-beta.5-Guide.pdf">图解手册 PDF ↗</a><a href="#install">按游戏版本选包 →</a>
+  <a href="https://github.com/powchan/Made-in-Abyss/releases/latest">最新发布记录 ↗</a></div>
+</div>
+<div class="reader wrap">
+  <nav id="chapterMenu" class="toc" aria-label="全书目录"><a class="cap" href="#home" data-nav="home">探窟目录</a><a href="#install" data-nav="install">下载与安装</a><a href="#kit" data-nav="kit">第一次进井</a><span>下潜</span><a href="#rim" data-nav="rim"><i>Ⅰ</i>深渊边缘<b data-done="rim"></b></a><span>随手查</span><a href="#climb" data-nav="climb">回程</a><a href="canon.html">设定对照 ↗</a><a href="index.html">七层完整 Wiki ↗</a></nav>
+  <div class="paper">
+   <div class="crumbs"><a href="#home">目录</a><span> / </span><span id="here">入门手册</span>
+    <span class="minor" id="saveNote"></span><button type="button" id="openMenu" aria-controls="chapterMenu" aria-expanded="false">换一章 ▾</button></div>
+   <article class="leaf" id="kit" data-page="kit" tabindex="-1">
+<div class="eyebrow">第一次进井</div><h2>从一颗钻石开始</h2><p>今天只做一件事。下到吊篮底，把一块月纹遗物土刷干净，再原路回家鉴定。天黑时把拿到的太阳玉举起来用。下次再来，井里就亮得多了。</p><details id="provisions">
+  <summary>照着拿材料　·　一个人的行前单</summary>
+  <div class="packing">
+    <label for="tripTarget">这趟想做什么</label>
+    <select id="tripTarget">
+      <option value="0">第一次下井，回家鉴定太阳玉</option>
+      <option value="1">再多做一个探窟测线盘</option>
+      <option value="2">一直备到五层，做自己的白笛</option>
+    </select>
+    <div class="have">
+      <label><input id="ownBrush" type="checkbox">自带刷子</label>
+      <label><input id="ownBench" type="checkbox">已有鉴定台</label>
+      <label><input id="makeCompasses" type="checkbox">用铁锭做指南针</label>
+    </div>
+    <div id="packNote" aria-live="polite" aria-atomic="true">
+      <h4>从家里拿</h4>
+      <ul id="rawPack"></ul>
+      <p id="tableBill"></p>
+      <h4>在井下找</h4>
+      <ul id="localPack"></ul>
+      <p id="whyPack"></p>
+    </div>
+    <p class="packFine">清单按单人算。另带铁镐、照明、食物和铺路的方块。绳子看地形带，家里要有能用的工作台。</p>
+  </div>
+</details>
+<h3>在家门口备好这几样</h3><p>先做一只星之罗盘。主世界照常采矿，钻石只用一颗。还没装好模组的，先去<a href="#install">选安装包</a>。</p><div class="formulae"><div class="recipe" data-recipe="star_compass"><h4>星之罗盘 <small>× 1</small></h4><span>工作台</span><div class="squares" role="group" aria-label="工作台摆法"><span></span><span>钻石</span><span></span><span>铜锭</span><span>指南针</span><span>铜锭</span><span></span><span>红石粉</span><span></span></div></div><div class="recipe" data-recipe="field_meter"><h4>力场测绘仪 <small>× 1</small></h4><span>工作台</span><div class="squares" role="group" aria-label="工作台摆法"><span></span><span>玻璃</span><span></span><span>铜锭</span><span>指南针</span><span>铜锭</span><span></span><span>红石粉</span><span></span></div></div></div><p>罗盘负责把你送进深渊。进井以后，它只认井心。<strong>找回家的门靠力场测绘仪。</strong> 把测绘仪放副手，主手就能空出来吹笛、刷土、挖矿。</p><div class="formulae"><div class="recipe" data-recipe="red_whistle"><h4>赤笛 <small>× 1</small></h4><span>工作台</span><div class="squares" role="group" aria-label="工作台摆法"><span>线</span><span></span><span></span><span>铜锭</span><span>红石粉</span><span></span><span>铜锭</span><span></span><span></span></div></div><div class="recipe" data-recipe="field_brush"><h4>刷子 / 探窟刷 <small>× 1</small></h4><span>工作台</span><div class="squares" role="group" aria-label="工作台摆法"><span>羽毛</span><span></span><span></span><span>铜锭</span><span></span><span></span><span>木棍</span><span></span><span></span></div></div></div><p>做赤笛时，线在左上，下面连放两块铜，红石粉放在第一块铜旁边。刷子的材料从上到下是羽毛、铜锭、木棍。1.19 系列叫探窟刷。</p><div class="formulae"><div class="recipe" data-recipe="appraisal_bench"><h4>遗物鉴定台 <small>× 1</small></h4><span>工作台</span><div class="squares" role="group" aria-label="工作台摆法"><span>铜锭</span><span>玻璃</span><span>铜锭</span><span>任意木板</span><span>工作台</span><span>任意木板</span><span></span><span></span><span></span></div></div><div class="recipe" data-recipe="ruin_chart"><h4>探窟测线盘 <small>× 1</small></h4><span>工作台</span><div class="squares" role="group" aria-label="工作台摆法"><span></span><span>纸</span><span></span><span>祈祷陶片</span><span>指南针</span><span>祈祷陶片</span><span></span><span>鸣纹碎片</span><span></span></div></div></div><p>先把鉴定台摆在家里。测线盘的材料还在井下，等回来再做。想当场看方向，就带上纸、备用指南针和工作台。</p><label class="tick"><input type="checkbox" data-check="kit-1"><span>星之罗盘、测绘仪和赤笛都在身上</span></label><label class="tick"><input type="checkbox" data-check="kit-2"><span>刷子、铁镐、食物、火把和垫脚方块</span></label><label class="tick"><input type="checkbox" data-check="kit-3"><span>家里摆了鉴定台，留好回家的空地</span></label><h3>选一处你想回来的地方</h3><p>站在主世界一块平坦的实地上。主手拿星之罗盘，面朝空气，站直右键。不开洞，不动基岩，罗盘还在手里。联机时大家可以各自选地方，出现在同一座井口。回去时，各回各家。</p><div class="photos"><figure><button class="zoom" type="button" aria-label="放大图片，街道、木桥和吊架都在深渊一侧"
+ data-credit="生成地形实拍，固定机位 · Minecraft 1.20.4 Fabric · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="街道、木桥和吊架都在深渊一侧" src="assets/orth.63b0b037a2d5.jpg"></button>
+<figcaption>街道、木桥和吊架都在深渊一侧</figcaption></figure><figure><button class="zoom" type="button" aria-label="放大图片，背对这排屋子，就是下井的方向"
+ data-credit="生成地形实拍，固定机位 · Minecraft 1.20.4 Fabric · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="背对这排屋子，就是下井的方向" src="assets/orth-rim.1b082a0e4545.jpg"></button>
+<figcaption>背对这排屋子，就是下井的方向</figcaption></figure></div><p>低头认一下<strong>青色星纹的返程门</strong>。有空就把左上角的门坐标记下来。它和星之罗盘所指的井心隔着一段路。</p><div class="danger">家里的床留在主世界。深渊里的床和充能重生锚会爆炸。</div><h3>在游戏里继续看</h3><p>主手拿测绘仪，潜行右键。左右键翻页，数字键 1 到 6 切章。按 6 能跳到七层路线目录。没有整段时间往下走，先学会<a href="#climb">怎么把绳子接到地上</a>。</p>
+<div class="pager"><a href="#home">↑ 回到目录</a><a href="#rim">接着看 · 深渊边缘 →</a></div>
+</article><article class="leaf" id="rim" data-page="rim" tabindex="-1">
+<div class="eyebrow">Ⅰ　深渊边缘　/　Y 287 至 192</div><h2>两盏灯之间的小桥</h2><p>背对奥斯的街道，穿过两盏灯，走到木桥尽头。对着绳子往前走，贴上去就松开前进键。别按潜行，它会让你停在半空。</p><div class="pair" title="测线盘，副手留空"><span>站直用盘<b>祈祷骸骨墓坡</b></span><span>潜行用盘<b>奥斯吊架</b></span></div><div class="photos"><figure><button class="zoom" type="button" aria-label="放大图片，木桥尽头，绳子垂在两盏灯之间"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.4 Fabric · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="木桥尽头，绳子垂在两盏灯之间" src="assets/echo.5b8b88c833a1.jpg"></button>
+<figcaption>木桥尽头，绳子垂在两盏灯之间</figcaption></figure><figure><button class="zoom" type="button" aria-label="放大图片，到吊篮底，脚下换成木板"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.4 Fabric · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="到吊篮底，脚下换成木板" src="assets/basket.8b13f3159681.jpg"></button>
+<figcaption>到吊篮底，脚下换成木板</figcaption></figure></div><h3>先走能挖到矿的一边</h3><p>落到底，沿来路后退一步，朝刚才出发时的左手边走。看见一段往下的山路，<strong>别顺坡走掉了。</strong> 低头看左边，两盏灯中间的小桥通向一片草地。过桥，拿赤笛对空气右键。</p><div class="photos"><figure><button class="zoom" type="button" aria-label="放大图片，在这根灯柱旁转弯，走左侧的小桥"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.4 Fabric · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="在这根灯柱旁转弯，走左侧的小桥" src="assets/side-path.c20ba8721f29.jpg"></button>
+<figcaption>在这根灯柱旁转弯，走左侧的小桥</figcaption></figure><figure><button class="zoom" type="button" aria-label="放大图片，草地上有一对纹样，墙上嵌着蓝绿色的矿"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.4 Fabric · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="草地上有一对纹样，墙上嵌着蓝绿色的矿" src="assets/outcrop.7655f64c6a1f.jpg"></button>
+<figcaption>草地上有一对纹样，墙上嵌着蓝绿色的矿</figcaption></figure></div><p>笛声会在同层、已经加载的地形里找没刷完的遗物土。赤笛能听见 48 格以内的回声，上下高差也算。沿着光点走，找地上像弯月的纹样。</p><p>漫画开头，领队安排见习生下到 450 米。这趟你自己拿主意。赤笛只管找土，下得再深也不会有人拦你。头一趟先带一件东西平安回来，认熟那座小桥，比多挖一袋矿管用。</p><p><strong>右键同一块土三次。</strong> 每次等刷子抬起来再刷。第三次过后，收好未鉴定遗物和两片祈祷陶片。拿镐直接挖土会丢掉遗物。再吹一次，去刷日纹那块。</p><div class="photos"><figure><button class="zoom" type="button" aria-label="放大图片，提示到 2/3 时，原地再刷一次"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.4 Fabric · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="提示到 2/3 时，原地再刷一次" src="assets/last-brush.bb9d765afdb7.jpg"></button>
+<figcaption>提示到 2/3 时，原地再刷一次</figcaption></figure><figure><button class="zoom" type="button" aria-label="放大图片，用铁镐挖墙上的两块鸣纹矿"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.4 Fabric · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="用铁镐挖墙上的两块鸣纹矿" src="assets/ore.a825995524d2.jpg"></button>
+<figcaption>用铁镐挖墙上的两块鸣纹矿</figcaption></figure></div><h3>回家鉴定</h3><p>回到吊篮，站进绳子，按住跳跃。等脚与上面桥面齐平，再朝街道走。空手右键星纹门，确认回到出发的地方。</p><p>主手拿<strong>带月纹的未鉴定遗物</strong>，副手留空，右键家里的鉴定台，拿到太阳玉。日纹会开出另一只星之罗盘。要是只拿到日纹，鉴定时把一片鸣纹碎片放副手，就能反转结果。碎片会用掉，最好先留两片。</p><div class="photos"><figure><button class="zoom" type="button" aria-label="放大图片，鉴定台比工作台矮，顶上有两道金边"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.4 Fabric · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="鉴定台比工作台矮，顶上有两道金边" src="assets/sun.50a075357a77.jpg"></button>
+<figcaption>鉴定台比工作台矮，顶上有两道金边</figcaption></figure><figure><button class="zoom" type="button" aria-label="放大图片，陶片在两边，纸在上，碎片在下"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.4 Fabric · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="陶片在两边，纸在上，碎片在下" src="assets/chart-recipe.6923c27195c1.jpg"></button>
+<figcaption>陶片在两边，纸在上，碎片在下</figcaption></figure></div><p>做探窟测线盘只用一片鸣纹碎片。第二片留给二层的苍笛。在深渊里试用时，<strong>副手腾空</strong>，站直右键查主地标，潜行右键查另一条路。它只报方向和坐标。在裂谷边看见光点伸向空中，记得先停。</p><h3>再下去，换吊篮另一头</h3><p>走水车边的石阶，不用跳。爬到树冠高度，沿横倒的树干进树洞，站直吹笛。这里还有一对遗物土，刚好补回鉴定时花掉的材料。</p><div class="photos"><figure><button class="zoom" type="button" aria-label="放大图片，树居化石群的石阶"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.1 Forge · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="树居化石群的石阶" src="assets/grove-branch.3949f5551dda.jpg"></button>
+<figcaption>树居化石群的石阶</figcaption></figure><figure><button class="zoom" type="button" aria-label="放大图片，日月纹藏在树冠里"
+ data-credit="生成地形实拍，固定机位 · Minecraft 1.20.4 Fabric · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="日月纹藏在树冠里" src="assets/fossil-crown.c52643adff95.jpg"></button>
+<figcaption>日月纹藏在树冠里</figcaption></figure></div><div class="photos"><figure><button class="zoom" type="button" aria-label="放大图片，石阶旁的水车"
+ data-credit="生成地形实拍，固定机位 · Minecraft 1.20.4 Fabric · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="石阶旁的水车" src="assets/orth-wheel.6b9570c6bd6e.jpg"></button>
+<figcaption>石阶旁的水车</figcaption></figure><figure><button class="zoom" type="button" aria-label="放大图片，朝吊篮看，认准两旁的灯"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.1 Forge · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="朝吊篮看，认准两旁的灯" src="assets/grove-down.b24c1b1c71f9.jpg"></button>
+<figcaption>朝吊篮看，认准两旁的灯</figcaption></figure></div><h3>墓坡下面还有两段台阶</h3><p>用测线盘找祈祷骸骨墓坡，带纸和刷子。主手拿纸右键原址的地标台面，取第一张拓片。站在台面前往里看，沿石阶下到埋葬塔。对着浮土刷一刷，注意同一处壁龛前后的差别。</p><div class="photos"><figure><button class="zoom" type="button" aria-label="放大图片，灯和浅色的石阶通向墓坡"
+ data-credit="生成地形实拍，固定机位 · Minecraft 1.20.4 Fabric · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="灯和浅色的石阶通向墓坡" src="assets/burial-entrance.dd15b45a9882.jpg"></button>
+<figcaption>灯和浅色的石阶通向墓坡</figcaption></figure><figure><button class="zoom" type="button" aria-label="放大图片，贴着墙下到下一段"
+ data-credit="生成地形实拍，固定机位 · Minecraft 1.20.4 Fabric · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="贴着墙下到下一段" src="assets/burial-gallery.be61d579f153.jpg"></button>
+<figcaption>贴着墙下到下一段</figcaption></figure></div><div class="photos"><figure><button class="zoom" type="button" aria-label="放大图片，浮土还盖在右侧的遗骸上"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.1 Forge · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="浮土还盖在右侧的遗骸上" src="assets/burial-before.a82db065d7b2.jpg"></button>
+<figcaption>浮土还盖在右侧的遗骸上</figcaption></figure><figure><button class="zoom" type="button" aria-label="放大图片，拂去浮土后露出的双手"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.1 Forge · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="拂去浮土后露出的双手" src="assets/burial-after.6d1f906162cd.jpg"></button>
+<figcaption>拂去浮土后露出的双手</figcaption></figure></div><p>一层亮丝旁潜行就能绕过。Y 192 到 205 一带有机会遇到赤红裂口蛇，没招惹它就先给它让路。去二层前，在崖边<a href="#climb">试挂一段绳</a>，亲自爬回来一次。</p><label class="tick"><input type="checkbox" data-check="rim-1"><span>陶片做成了探窟测线盘，还留了一片鸣纹碎片</span></label><label class="tick"><input type="checkbox" data-check="rim-2"><span>试过从绳底爬回到星纹门</span></label>
+<div class="pager"><a href="#home">↑ 回到目录</a><a href="#climb">接着看 · 回程 →</a></div>
+</article><article class="leaf" id="climb" data-page="climb" tabindex="-1">
+<div class="eyebrow">回程</div><h2>站稳了再往上爬</h2><p><strong>人在七层，先看这里。</strong> 别试着跳起来摸层界。主手拿一件已鉴定的一级或特级遗物，潜行，指向空气，右键。看见「已保护七层到六层」再走。到达六层后立刻在绳上按住潜行，等脚下站稳，再用第二件。</p><div class="tools estimate">
+<h3>回去要用几件遗物？</h3>
+<div class="line">
+<label>从哪儿动身<select id="from">
+<option value="7">七层回到五层或更浅</option><option value="6">七层回六层就停</option>
+<option value="5">六层回五层或更浅</option><option value="0">五层或更浅</option>
+</select></label>
+<label>同行人数<input type="number" inputmode="numeric" id="people" min="1" step="1" value="1"></label>
+</div>
+<div class="line">
+<label>已获得本层保护的人数<input type="number" inputmode="numeric" id="paid" min="0" step="1" value="0"></label>
+<label>还没用掉的合格遗物<input type="number" inputmode="numeric" id="supply" min="0" step="1" value="2"></label>
+</div>
+<output for="from people paid supply" id="need" aria-live="polite"></output>
+<p class="muted">按单向返程算。每人要拿到自己的那一份。中途再下潜、额外翻越和到家后恢复人性另算。</p></div>
+<h3>哪几件能用</h3><p>四层的幽光眼镜、断铁剪，五层的生水杯，六层的千人楔和无尽锤，七层的斩不断的线和止时之钟。都是当前能出土的成品。<strong>命响之石是二级，白笛也不能用。</strong> 背包里有两件，和已经用过一件，是两回事。</p><div class="photos"><figure><button class="zoom" type="button" aria-label="放大图片，先在七层用第一件"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.1 Forge · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="先在七层用第一件" src="assets/offering-vii.648b5dfb5f77.jpg"></button>
+<figcaption>先在七层用第一件</figcaption></figure><figure><button class="zoom" type="button" aria-label="放大图片，进六层，停在绳上再用第二件"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.1 Forge · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="进六层，停在绳上再用第二件" src="assets/offering-vi.b9e593a9d04a.jpg"></button>
+<figcaption>进六层，停在绳上再用第二件</figcaption></figure></div><p>每件只管你自己所在的这一层。生存里会当场消耗。同一层再用不会叠加，换层后就没了，向下离开也一样。比如在六层为爬上旧塔用了一件，接着又下了七层，往回爬之前仍然要有两件。</p><div class="danger">七层没保护，负荷发作或向上跨到六层都会死亡。六层没保护，这两种情况都会成骸。再短的台阶也绕不过层界。旧版的导流锚早已失效。</div><h3>两个人，一起爬还是分开走</h3><p>两个人都要从七层回来，出发前就把四件遗物<strong>一人分两件</strong>。哪怕是同坐一趟下潜舱，开舱的人也没法替你付。</p><ol><li>在七层先碰头。各自用掉第一件，等两边都看见自己的保护提示再爬。朋友掉线了，就在原地等。已经付过的那个人重连后仍有保护，没付过的还得自己用。</li><li>到 Y −288 先停。要是你已在六层，朋友还挂在七层，别跳回去接人。在绳上按住潜行就能等他。他上来后，两人各用第二件再往上爬。</li><li>回到奥斯，空手点脚下的星纹门。一个人在海边用过罗盘，另一个在村庄用过，两人可以用同一扇门回去。先走的会回到自己的出发地，门还留给后面的人。</li></ol><h3>成骸以后能不能变回来</h3><p>走路慢下来，第三人称里也看得出和平时不太一样。吃东西、回到主世界、退出再进都不会自己恢复。先回主世界，主手拿另一件一级或特级遗物，潜行对空右键。看到「人性已经恢复」才算成功。朋友也可以把未绑定的遗物带到你身边。</p><div class="photos"><figure><button class="zoom" type="button" aria-label="放大图片，成骸后的外形之一"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.1 Forge · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="成骸后的外形之一" src="assets/changed.6944e8596536.jpg"></button>
+<figcaption>成骸后的外形之一</figcaption></figure><figure><button class="zoom" type="button" aria-label="放大图片，回到主世界，另用一件遗物后恢复"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.1 Forge · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="回到主世界，另用一件遗物后恢复" src="assets/restored.ad2712d53338.jpg"></button>
+<figcaption>回到主世界，另用一件遗物后恢复</figcaption></figure></div><h3>从一层开始练挂绳</h3><p>先挑一处<strong>完整方块的底面</strong>。安好第一节后，不必跟着绳尾下去。拿绳对准够得着的任意一节右键，每次都会在最底下续一节。接不动时看绳底是否碰上了实地、水或别的方块。别拆顶端的支点。</p><div class="formulae"><div class="recipe" data-recipe="cave_rope"><h4>探窟绳 <small>× 8</small></h4><span>工作台</span><div class="squares" role="group" aria-label="工作台摆法"><span>线</span><span></span><span></span><span>线</span><span></span><span></span><span>线</span><span></span><span></span></div></div><div class="recipe" data-recipe="silk_rope"><h4>探窟绳 <small>× 12</small></h4><span>无序合成</span><div class="ingredients"><span>断崖丝</span></div></div></div><p>下去时松开前进键，按住潜行能悬停，按住跳跃往上爬。先找浅处练一次。三层起要是看见负荷开始涨，就留时间停，不要等到眼前发黑才松手。</p><p><strong>前五层的默认设置</strong>是净上升超过 3.5 格后，按继续爬升的高度和当地力场累积负荷。每满 6 点发作一次。停在同一高度 30 个游戏刻，通常约 1.5 秒，或从最高点下降 1.75 格，负荷会清空。原地跳跃、平走和下行不会越走越重。症状要等它退去。</p><div class="strains"><a href="#rim"><b>Ⅰ　深渊边缘</b><span>轻微眩晕</span></a><a href="index.html#forest"><b>Ⅱ　诱惑之森</b><span>恶心、头痛，指尖发麻</span></a><a href="index.html#fault"><b>Ⅲ　大断层</b><span>幻视、幻听与失衡</span></a><a href="index.html#goblets"><b>Ⅳ　巨人之杯</b><span>全身剧痛与出血</span></a><a href="index.html#sea"><b>Ⅴ　亡骸之海</b><span>感官剥夺，测绘仪失去读数</span></a><a href="index.html#city"><b>Ⅵ　不归之都</b><span>失去人性</span></a><a href="index.html#vortex"><b>Ⅶ　尽头之漩</b><span>死亡</span></a></div><h3>路修好以后，怎么知道能不能走</h3><p>测绘仪主手，副手先空着，站直右键看勘测。读数越低越好，留意往上六格和十二格。贴墙的路通常容易走，井心更吃力。给长坡多修几处平台。用副手放原版钟再测一次，可以对照地表和下潜记录。深处的时间差是模组模拟，服务器的游戏刻照常走。</p><div class="photos"><figure><button class="zoom" type="button" aria-label="放大图片，用圆石从井边往井心搭桥"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.1 Forge · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="用圆石从井边往井心搭桥" src="assets/span.ae713a755c63.jpg"></button>
+<figcaption>用圆石从井边往井心搭桥</figcaption></figure><figure><button class="zoom" type="button" aria-label="放大图片，回到奥斯，认准地面上的那颗星"
+ data-credit="隔离存档中的实际操作 · Minecraft 1.20.1 Forge · v2.2.0-beta.5"><img width="1280" height="720" loading="lazy" alt="回到奥斯，认准地面上的那颗星" src="assets/back-gate.bfa6848d4e5b.jpg"></button>
+<figcaption>回到奥斯，认准地面上的那颗星</figcaption></figure></div><p>到一层，跟着测绘仪的箭头往门走。箭头变成方框，表示水平位置到了，<strong>再对照高度</strong>。空手右键原门。原落脚点已被堵住，主手和副手都空着，潜行右键原门才能尝试回主世界出生点附近。</p><h3>绳子在三层停了</h3><p>罗盘指着井心，脚下也可能横着一座石桥。先看绳子有没有继续消耗。到绳尾前按住潜行，确认脚下有地方落脚，再站上桥面。别拆头顶那根绳，回来还要用。</p><p>先在井心周围找。实测 256 个新世界，有 168 个在正中间挡了路，往旁边七格以内都找得到贯通的空隙。你的世界可能不同。</p><p>沿石桥横走几格，挑一处能看清下方的边沿。蹲着往外铺一两块圆石，把新绳挂在最外面那块的底面。在两段绳之间放个火把，回程从下面爬到亮处就知道该换绳了。</p><h3>井底有水，能不能直接跳</h3><p>从上面看不清下面有没有石梁，长距离直落在部分联机环境下还会断线。实测 1.20.1 Forge 本机服，两个人在下落途中都被服务器误判为悬空。没装本模组的平坦世界里也遇到了。沿绳下，看到平台先停稳，落脚后再接下一段。</p><h3>如果想沿井心搭一条直路</h3><p>这趟在 Forge 1.20.1 的隔离世界里走过。我们给角色备好了 640 节绳、128 块圆石、铁斧、测绘仪和两件一级遗物，关掉自然刷怪，专门试路。</p><ol><li>从奥斯往外走，沿井心方向搭桥。从桥头方块底面挂绳，接到绳底碰上实地。</li><li>从 Y 254 附近下到 −376。回程先在七层用断铁剪，再爬到 Y −288。按住潜行停在绳上，拿幽光眼镜对空右键，确认六层到五层的保护也亮了。</li><li>到五层后分段往上爬，每隔几格就在绳上停一停。回到桥头再沿来路走到星纹门。</li></ol><p>回家时还剩 8 节绳、58 块圆石。井边到井心有多远，每个世界不一样。第一次下井，不用先攒十组绳，沿崖分段修路就行。</p>
+<div class="pager"><a href="#home">↑ 回到目录</a><a href="index.html#forest">接着看 · 诱惑之森 →</a></div>
+</article><article class="leaf" id="install" data-page="install" tabindex="-1">
+<div class="eyebrow">下载与安装</div><h2>先看启动器里的完整版本号</h2><div class="tools" id="picker"><div class="line">
+<label>游戏小版本<select id="game"><option value="">选 Minecraft Java 版</option></select></label>
+<label>加载器<select id="loader" disabled><option>先选游戏版本</option></select></label>
+</div><p class="muted" id="note" aria-live="polite">这里的链接直接下载本次发布的 JAR。</p>
+<div id="artifact" hidden><h3 id="selection"></h3><p id="depends"></p>
+<a class="action" id="jar">下载这一个 JAR</a><p><code id="filename"></code></p>
+<label>SHA-256 <input id="digest" readonly spellcheck="false"></label>
+<button class="low" type="button" id="copy">复制校验值</button><span role="status" id="copied"></span></div>
+<noscript>按文件名选与你的游戏小版本和加载器相同的 JAR。</noscript></div>
+<p>同一实例只选一个 JAR。比如 1.21 和 1.21.1 要分开选。1.20.5 和 1.21.2 只提供 Fabric 包。<a href="https://github.com/powchan/Made-in-Abyss/releases/download/v2.2.0-beta.5/Made-in-Abyss-2.2.0-beta.5-Guide.zip">下载完整离线包 ↗</a></p>
+<p>想边玩边翻，可以把<a href="https://github.com/powchan/Made-in-Abyss/releases/download/v2.2.0-beta.5/Made-in-Abyss-2.2.0-beta.5-Guide.pdf">20 页图解手册（PDF）</a>存到手机上。</p>
+<p class="muted">本页对应 v2.2.0-beta.5。也可以在<a href="https://github.com/powchan/Made-in-Abyss/releases/latest">最新发布页 ↗</a>查看更新内容和校验表。</p><h3>在哪儿放模组</h3><p>先退游戏。打开你准备玩的那个实例的 mods 文件夹，同一个模组只留一个 JAR。Forge 直接装本体。Fabric 另装匹配的 Fabric API。联机时客户端和独立服选择同一游戏小版本、同一加载器和同一模组版本。</p><p>第一次试，可以开一个临时创造世界，搜星之罗盘。站稳后朝空气右键，落到吊架，再从星纹门回去。<strong>创造和旁观不会体验上升负荷</strong>，试路线记得切回生存。</p><h3>老世界能不能接着玩</h3><p>先退游戏或停服，完整备份存档和配置。保持游戏小版本和加载器不变，先拿副本试。看到缺少注册项或数据包的提示，先退出核对。回退请恢复升级前的备份。</p><p>老区块里的井不会被抹掉，缺半边的建筑也不会自动补全。看完整的奥斯、树居化石群、热泉和生骸村，请开新世界。老门仍能用，旧锚不能再导流。新旧世界一律执行六、七层的返程代价。</p><h3>进游戏后不知从哪开始</h3><p>新世界从<a href="#kit">星之罗盘</a>开始。找不到旧版钻头或机关厅是正常的。这版着重做了沿崖下潜、地标和动物，七层不靠打首领解锁。手册和下载页对应同一版，旧攻略里的配方可能已经改了。</p>
+<div class="pager"><a href="#home">↑ 回到目录</a><a href="#kit">接着看 · 第一次进井 →</a></div>
+</article>
+  </div>
+</div>
+</main>
+<footer>
+<div class="wrap"><div><b>来自深渊　/　入门手册</b><p>非官方同人模组　·　v2.2.0-beta.5　·　内含后续情节</p>
+<p>封面和首页的七层长图是示意插画。文中图片来自隔离测试世界，部分机位使用夜视。点图可查看拍摄说明。</p></div>
+<div class="footLinks"><a href="https://github.com/powchan/Made-in-Abyss/releases/latest">GitHub 发布页 ↗</a><a href="canon.html">逐项查证 ↗</a><a href="index.html">七层完整 Wiki ↗</a></div>
+</div>
+</footer>
+<dialog id="search" aria-labelledby="sTitle">
+  <div class="dbar"><h2 id="sTitle">在手记里找</h2><button class="close" type="button">关闭 ×</button></div>
+  <input type="search" id="query" placeholder="试试白笛、软绒、成骸……" aria-label="搜索玩法、地点或材料" autocomplete="off">
+  <p class="muted" id="hits" aria-live="polite"></p><div id="results"></div>
+</dialog>
+<dialog id="picture" aria-labelledby="caption">
+ <div class="dbar"><button id="last" type="button">← 上一张</button><span id="number"></span>
+ <button id="next" type="button">下一张 →</button><button class="close" type="button">关闭 ×</button></div>
+ <div id="stage"><img alt="" id="large"></div>
+ <div id="caption"></div>
+</dialog>
+<script type="application/json" id="directory">{"version":"2.2.0-beta.5","short":true,"chapters":["kit","rim","climb","install"],"catalog":{"1.21.4":{"Fabric":{"file":"Made-in-Abyss-1.21.4-Fabric-2.2.0-beta.5.jar","java":21,"loader":"0.18.6","api":"0.119.4+1.21.4","bytes":4475778,"sha":"823537295d96070525ed59bee16cb4c63fd2aed2185570953a185a2ef8dbdfa4"},"Forge":{"file":"Made-in-Abyss-1.21.4-Forge-2.2.0-beta.5.jar","java":21,"loader":"54.1.22","api":"","bytes":4512630,"sha":"778eb1b5f130cf56890f493ad500e9ba81ed9b3044ab1362f8c6d51098fed274"}},"1.21.3":{"Fabric":{"file":"Made-in-Abyss-1.21.3-Fabric-2.2.0-beta.5.jar","java":21,"loader":"0.18.6","api":"0.114.1+1.21.3","bytes":4255176,"sha":"d6745318a92facd3f14a0c517bed2b4c6cbc3f6837791df9a099ea67e0c27d9c"},"Forge":{"file":"Made-in-Abyss-1.21.3-Forge-2.2.0-beta.5.jar","java":21,"loader":"53.1.16","api":"","bytes":4292195,"sha":"ff9d9e57b438ac672fbce33b54a01d28c6d6c95842f502f53b1f3e490f2d4bda"}},"1.21.2":{"Fabric":{"file":"Made-in-Abyss-1.21.2-Fabric-2.2.0-beta.5.jar","java":21,"loader":"0.18.6","api":"0.106.1+1.21.2","bytes":4255175,"sha":"880aea59a1011f45c1abf8131fdddee2a84c34a984383012b104737d4c2b0e1c"}},"1.21.1":{"Fabric":{"file":"Made-in-Abyss-1.21.1-Fabric-2.2.0-beta.5.jar","java":21,"loader":"0.18.6","api":"0.116.19+1.21.1","bytes":4256158,"sha":"399d75753a75aafaaecc52047e30302c0712076a22eb15403fc56df58dac8ef5"},"Forge":{"file":"Made-in-Abyss-1.21.1-Forge-2.2.0-beta.5.jar","java":21,"loader":"52.1.22","api":"","bytes":4292770,"sha":"9f32e933aa34d99e9b1ee063f255192d4f1dd4fd41685e42441ecfa0d227417d"}},"1.21":{"Fabric":{"file":"Made-in-Abyss-1.21-Fabric-2.2.0-beta.5.jar","java":21,"loader":"0.18.6","api":"0.102.0+1.21","bytes":4256153,"sha":"7970fab80fa7409ea5023afff8309053ee8f13fed1a1ee0bd17a1124604226bf"},"Forge":{"file":"Made-in-Abyss-1.21-Forge-2.2.0-beta.5.jar","java":21,"loader":"51.0.5","api":"","bytes":4292736,"sha":"82670da87aa6a6af9fa3ea3d146167be28f8ba13b4ed7ff6baf775afccda66f3"}},"1.20.6":{"Fabric":{"file":"Made-in-Abyss-1.20.6-Fabric-2.2.0-beta.5.jar","java":21,"loader":"0.18.6","api":"0.100.8+1.20.6","bytes":4260672,"sha":"b8d25f2f3a08fa16799cfe7a60b9705f3db2411be550f8c9598dc68f138a8a1d"},"Forge":{"file":"Made-in-Abyss-1.20.6-Forge-2.2.0-beta.5.jar","java":21,"loader":"50.2.17","api":"","bytes":4297295,"sha":"ac5289112abdefcf566b94fa00ca512a504dc5d1f2fba04aef4aa570e98cf1d2"}},"1.20.5":{"Fabric":{"file":"Made-in-Abyss-1.20.5-Fabric-2.2.0-beta.5.jar","java":21,"loader":"0.18.6","api":"0.97.8+1.20.5","bytes":4260674,"sha":"88243b1a18b9d2ee9b8c723579696ec677f83ca7f975700ac6f5381ef9c6554e"}},"1.20.4":{"Fabric":{"file":"Made-in-Abyss-1.20.4-Fabric-2.2.0-beta.5.jar","java":17,"loader":"0.15.6","api":"0.96.11+1.20.4","bytes":4193965,"sha":"afcde88bf1565e79b46295c6ddd751fb88926be93a978f4e65cb5454e0638361"},"Forge":{"file":"Made-in-Abyss-1.20.4-Forge-2.2.0-beta.5.jar","java":17,"loader":"49.2.13","api":"","bytes":4224841,"sha":"d9c7dbd2f11f368767ef691f4f06c214752480f55bfbce6e4fe624a5217662ee"}},"1.20.3":{"Fabric":{"file":"Made-in-Abyss-1.20.3-Fabric-2.2.0-beta.5.jar","java":17,"loader":"0.18.6","api":"0.91.1+1.20.3","bytes":4193964,"sha":"75f7c3f02d431abd007e5db53c00f699299fbbdd4f2fcfc5e09927ddec7f23ac"},"Forge":{"file":"Made-in-Abyss-1.20.3-Forge-2.2.0-beta.5.jar","java":17,"loader":"49.0.2","api":"","bytes":4225003,"sha":"0d458e143a958eb1468412d8dfa634eb4295f7f4913e1da22f5856cad5d0d239"}},"1.20.2":{"Fabric":{"file":"Made-in-Abyss-1.20.2-Fabric-2.2.0-beta.5.jar","java":17,"loader":"0.18.6","api":"0.91.6+1.20.2","bytes":4190066,"sha":"ac8f502cbee2038a8b5d6abafa3f39f6fee76572bdef7f6d30407e1a16bea138"},"Forge":{"file":"Made-in-Abyss-1.20.2-Forge-2.2.0-beta.5.jar","java":17,"loader":"48.1.0","api":"","bytes":4221105,"sha":"8856107cea9f65bcf0bf850ebe91078f273506129b5ca42d84e7cf5fc1068837"}},"1.20.1":{"Fabric":{"file":"Made-in-Abyss-1.20.1-Fabric-2.2.0-beta.5.jar","java":17,"loader":"0.18.6","api":"0.92.13+1.20.1","bytes":4187792,"sha":"67817e81b4debda0b12572a986dadf5f0b125bd1bb078315f1e7d8ae92dedba1"},"Forge":{"file":"Made-in-Abyss-1.20.1-Forge-2.2.0-beta.5.jar","java":17,"loader":"47.4.32","api":"","bytes":4220773,"sha":"f6a6a49f0420a28d40fe4784f81a37eb29a7045c4bccf84bdd70a2cfb4cbe83d"}},"1.20":{"Fabric":{"file":"Made-in-Abyss-1.20-Fabric-2.2.0-beta.5.jar","java":17,"loader":"0.18.6","api":"0.83.0+1.20","bytes":4187788,"sha":"1e7f5450506de838f847bf2671a2bbfaa988ea76af3903f67816027e90122c23"},"Forge":{"file":"Made-in-Abyss-1.20-Forge-2.2.0-beta.5.jar","java":17,"loader":"46.0.14","api":"","bytes":4220776,"sha":"5f381aa05c9e41ec9bccf7f8d274f267844474ba604c48ae191ff554a1431185"}},"1.19.4":{"Fabric":{"file":"Made-in-Abyss-1.19.4-Fabric-2.2.0-beta.5.jar","java":17,"loader":"0.18.6","api":"0.87.2+1.19.4","bytes":4189401,"sha":"2d1bee7bd346dfbf1906a1971068ea338091b4813a878fb3cc2478c45036e49a"},"Forge":{"file":"Made-in-Abyss-1.19.4-Forge-2.2.0-beta.5.jar","java":17,"loader":"45.4.0","api":"","bytes":4222874,"sha":"27f5fb9331cc48bcd40b43285f4595f2b7f5fc62c7f4735cc5583dd29bf1e582"}},"1.19.3":{"Fabric":{"file":"Made-in-Abyss-1.19.3-Fabric-2.2.0-beta.5.jar","java":17,"loader":"0.18.6","api":"0.76.1+1.19.3","bytes":4189292,"sha":"a909828dfa7c8db23f9a3aa22f29d2fd9428b5ef71c9ea98ab79e1a487ba993c"},"Forge":{"file":"Made-in-Abyss-1.19.3-Forge-2.2.0-beta.5.jar","java":17,"loader":"44.1.0","api":"","bytes":4222731,"sha":"912b16775e035ed391bff4f1892cfcd5b2aa0f651e3d63672c216e7bb283c025"}},"1.19.2":{"Fabric":{"file":"Made-in-Abyss-1.19.2-Fabric-2.2.0-beta.5.jar","java":17,"loader":"0.18.6","api":"0.77.0+1.19.2","bytes":4189934,"sha":"e7b3859bb0058941f804cccd608ec2e0c3986cb41fca538991071fd9c5eb3563"},"Forge":{"file":"Made-in-Abyss-1.19.2-Forge-2.2.0-beta.5.jar","java":17,"loader":"43.5.0","api":"","bytes":4224481,"sha":"bbc58bbf2be940570ef220c2874436f5f1f7446d44118cff8cb6806962473a00"}},"1.19.1":{"Fabric":{"file":"Made-in-Abyss-1.19.1-Fabric-2.2.0-beta.5.jar","java":17,"loader":"0.18.6","api":"0.58.5+1.19.1","bytes":4191365,"sha":"bd28729f391772d8a556e33738ae5c4d68b00be1ca0c6f43987d305c1c8fc95b"},"Forge":{"file":"Made-in-Abyss-1.19.1-Forge-2.2.0-beta.5.jar","java":17,"loader":"42.0.9","api":"","bytes":4224289,"sha":"f160ef3286f0e9ab488c22624c1eeb9d7e680e3506d7eadc97fba52c760a9408"}},"1.19":{"Fabric":{"file":"Made-in-Abyss-1.19-Fabric-2.2.0-beta.5.jar","java":17,"loader":"0.18.6","api":"0.58.0+1.19","bytes":4191363,"sha":"27ae0f8f06bf2c7ce16d4e8a1f35bf8125a29a527c8c5f2e20087d449a77ca9c"},"Forge":{"file":"Made-in-Abyss-1.19-Forge-2.2.0-beta.5.jar","java":17,"loader":"41.1.0","api":"","bytes":4224287,"sha":"e00fef36e98ff2ff4c2ab19685722c2bcc9b42fd663fd22cf02caa8e7c95ce0e"}}},"url":"https://github.com/powchan/Made-in-Abyss/releases/download/v2.2.0-beta.5/","recipes":{},"stops":["在吊篮边找到两块遗物土，带一颗太阳玉回家。","乘吊笼到树上，再沿着向上流的瀑布找破飞船。","贴着横穴下行。别急着钻出有亮光的岩窗。","进小屋备药，留好能带你从深层回来的两件遗物。","刻出自己的白笛，赶在舱门合上前叫同伴进来。","沿泉边石廊走到村口，学会看灯、问价和还债。","在骨脊下辨别方向，把最后一张拓片带回来。"],"names":["深渊边缘","诱惑之森","大断层","巨人之杯","亡骸之海","不归之都","尽头之漩"],"ids":["rim","forest","fault","goblets","sea","city","vortex"],"roman":["Ⅰ","Ⅱ","Ⅲ","Ⅳ","Ⅴ","Ⅵ","Ⅶ"],"packing":[{"home":[["钻石",1],["指南针",2],["铜锭",9],["红石粉",3],["玻璃",2],["线",1],["任意木板",6],["羽毛",1],["木棍",1]],"finds":[]},{"home":[["钻石",1],["指南针",2],["铜锭",8],["红石粉",3],["玻璃",2],["线",1],["任意木板",6]],"finds":[]},{"home":[["钻石",1],["指南针",2],["铜锭",7],["红石粉",3],["玻璃",1],["线",1],["羽毛",1],["木棍",1]],"finds":[]},{"home":[["钻石",1],["指南针",2],["铜锭",6],["红石粉",3],["玻璃",1],["线",1]],"finds":[]},{"home":[["钻石",1],["铁锭",8],["铜锭",9],["红石粉",5],["玻璃",2],["线",1],["任意木板",6],["羽毛",1],["木棍",1]],"finds":[]},{"home":[["钻石",1],["铁锭",8],["铜锭",8],["红石粉",5],["玻璃",2],["线",1],["任意木板",6]],"finds":[]},{"home":[["钻石",1],["铁锭",8],["铜锭",7],["红石粉",5],["玻璃",1],["线",1],["羽毛",1],["木棍",1]],"finds":[]},{"home":[["钻石",1],["铁锭",8],["铜锭",6],["红石粉",5],["玻璃",1],["线",1]],"finds":[]},{"home":[["钻石",1],["指南针",3],["铜锭",9],["红石粉",3],["玻璃",2],["线",1],["任意木板",6],["羽毛",1],["木棍",1],["纸",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",1,1]]},{"home":[["钻石",1],["指南针",3],["铜锭",8],["红石粉",3],["玻璃",2],["线",1],["任意木板",6],["纸",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",1,1]]},{"home":[["钻石",1],["指南针",3],["铜锭",7],["红石粉",3],["玻璃",1],["线",1],["羽毛",1],["木棍",1],["纸",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",1,1]]},{"home":[["钻石",1],["指南针",3],["铜锭",6],["红石粉",3],["玻璃",1],["线",1],["纸",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",1,1]]},{"home":[["钻石",1],["铁锭",12],["铜锭",9],["红石粉",6],["玻璃",2],["线",1],["任意木板",6],["羽毛",1],["木棍",1],["纸",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",1,1]]},{"home":[["钻石",1],["铁锭",12],["铜锭",8],["红石粉",6],["玻璃",2],["线",1],["任意木板",6],["纸",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",1,1]]},{"home":[["钻石",1],["铁锭",12],["铜锭",7],["红石粉",6],["玻璃",1],["线",1],["羽毛",1],["木棍",1],["纸",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",1,1]]},{"home":[["钻石",1],["铁锭",12],["铜锭",6],["红石粉",6],["玻璃",1],["线",1],["纸",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",1,1]]},{"home":[["钻石",1],["指南针",3],["铜锭",9],["红石粉",3],["玻璃",2],["线",1],["任意木板",6],["羽毛",1],["木棍",1],["纸",1],["紫水晶碎片",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",2,1],["软绒",1,2],["断崖丝",1,3],["日轮棱晶",1,4],["骸海盐",1,5]]},{"home":[["钻石",1],["指南针",3],["铜锭",8],["红石粉",3],["玻璃",2],["线",1],["任意木板",6],["纸",1],["紫水晶碎片",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",2,1],["软绒",1,2],["断崖丝",1,3],["日轮棱晶",1,4],["骸海盐",1,5]]},{"home":[["钻石",1],["指南针",3],["铜锭",7],["红石粉",3],["玻璃",1],["线",1],["羽毛",1],["木棍",1],["纸",1],["紫水晶碎片",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",2,1],["软绒",1,2],["断崖丝",1,3],["日轮棱晶",1,4],["骸海盐",1,5]]},{"home":[["钻石",1],["指南针",3],["铜锭",6],["红石粉",3],["玻璃",1],["线",1],["纸",1],["紫水晶碎片",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",2,1],["软绒",1,2],["断崖丝",1,3],["日轮棱晶",1,4],["骸海盐",1,5]]},{"home":[["钻石",1],["铁锭",12],["铜锭",9],["红石粉",6],["玻璃",2],["线",1],["任意木板",6],["羽毛",1],["木棍",1],["纸",1],["紫水晶碎片",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",2,1],["软绒",1,2],["断崖丝",1,3],["日轮棱晶",1,4],["骸海盐",1,5]]},{"home":[["钻石",1],["铁锭",12],["铜锭",8],["红石粉",6],["玻璃",2],["线",1],["任意木板",6],["纸",1],["紫水晶碎片",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",2,1],["软绒",1,2],["断崖丝",1,3],["日轮棱晶",1,4],["骸海盐",1,5]]},{"home":[["钻石",1],["铁锭",12],["铜锭",7],["红石粉",6],["玻璃",1],["线",1],["羽毛",1],["木棍",1],["纸",1],["紫水晶碎片",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",2,1],["软绒",1,2],["断崖丝",1,3],["日轮棱晶",1,4],["骸海盐",1,5]]},{"home":[["钻石",1],["铁锭",12],["铜锭",6],["红石粉",6],["玻璃",1],["线",1],["纸",1],["紫水晶碎片",1]],"finds":[["祈祷陶片",2,1],["鸣纹碎片",2,1],["软绒",1,2],["断崖丝",1,3],["日轮棱晶",1,4],["骸海盐",1,5]]}]}</script>
+<script>(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const make = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  const data = JSON.parse(byId('directory').textContent);
+  const title = document.title;
+  const reader = document.querySelector('.reader');
+  const menu = document.querySelector('.toc');
+  const pages = ['home', ...data.chapters];
+  const nav = all('[data-nav]');
+  const tocButton = byId('openMenu');
+  const storageKey = 'abyss-book/' + data.version;
+  let current = 'home';
+  const search = byId('search'), viewer = byId('picture');
+  const closeDialogs = () => [search, viewer].forEach(d => { if (d.open) d.close(); });
+  function showMenu(open) {
+    menu.classList.toggle('open', open);
+    tocButton.setAttribute('aria-expanded', String(open));
+  }
+  function route(first = false) {
+    const path = /^#(life|finds)\/([a-z0-9_]+)$/.exec(location.hash);
+    const target = path ? path[1] : location.hash.slice(1);
+    if (!first && target === 'main') return;
+    current = pages.includes(target) ? target : 'home';
+    closeDialogs();
+    showMenu(false);
+    reader.hidden = current === 'home';
+    for (const id of pages) byId(id).hidden = id !== current;
+    for (const a of nav.concat(all('.tabs a'))) {
+      const part = a.getAttribute('href').slice(1);
+      if (part === current || (a.closest('.tabs') && part === 'rim' && data.ids.includes(current))) {
+        a.setAttribute('aria-current', 'page');
+      } else a.removeAttribute('aria-current');
+    }
+    const here = nav.find(a => a.dataset.nav === current);
+    const caption = data.names[data.ids.indexOf(current)] || here.textContent;
+    byId('here').textContent = caption;
+    document.title = current === 'home' ? title : caption + ' · ' + title;
+    if (current === 'recipes') formulas();
+    if (current === 'life') ledgers.find(item => item.chapter === 'life')?.showPlates();
+    if (current === 'cutaway') document.dispatchEvent(new Event('showCutaway'));
+    progress();
+    if (!first && current !== 'home') byId(current).focus({preventScroll:true});
+    const entry = path && byId('entry-' + path[2]);
+    if (entry && entry.parentElement === byId(current)) {
+      ledgers.find(item => item.chapter === current)?.reveal(entry);
+      const name = entry.querySelector('h3,h4');
+      name.tabIndex = -1;
+      name.focus({preventScroll:true});
+      entry.scrollIntoView({block:'start'});
+    } else window.scrollTo(0,0);
+  }
+  tocButton.onclick = () => {
+    const on = !menu.classList.contains('open');
+    showMenu(on);
+    if (on) menu.querySelector('[aria-current]')?.focus();
+  };
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target) && !tocButton.contains(event.target)) showMenu(false);
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash === location.hash && link.hash !== '#main' && !event.ctrlKey && !event.metaKey) {
+      event.preventDefault();
+      route();
+    }
+  });
+  window.addEventListener('hashchange', () => route());
+  const goal=byId('tripTarget');
+  const options=['ownBrush','ownBench','makeCompasses'].map(byId);
+  function stock() {
+    const end=Number(goal.value);
+    const flags=options.reduce((value,b,i)=>value+(b.checked?1<<i:0),0);
+    const plan=data.packing[8*end+flags];
+    function line([name,n,zone]) {
+      const li=make('li');
+      if(zone) li.append(make('small',data.roman[zone-1]));
+      li.append(make('span',name),make('b','× '+n));
+      return li;
+    }
+    byId('rawPack').replaceChildren(...plan.home.map(line));
+    const local=plan.finds.map(line);
+    if(end===0) local.push(line(['月纹出土物',1,1]));
+    if(end===2) local.push(line(['月纹出土物',1,5]));
+    byId('localPack').replaceChildren(...local);
+    byId('tableBill').textContent=options[1].checked ?
+      '家里的鉴定台可以接着用。' : '六块木板里，四块另做一张工作台，剩下两块放它左右。家里原来的那张照常用。';
+    byId('whyPack').textContent=[
+      '只拿太阳玉，找月纹，刷同一块土三次。回家拿出土物点鉴定台，副手别放东西。',
+      '刷一块月纹土，拿到出土物和两片陶片。再用铁镐开一块鸣纹矿。陶片、碎片、纸和第三只指南针拿来做测线盘。',
+      '一路把赤笛升到黑笛。五层先刷月纹土，盐和出土物一次就能拿齐。亲手鉴定出命响之石，主手拿石头，副手拿黑笛，再点一次鉴定台。要去七层，另从四层带两件一级遗物。'
+    ][end];
+  }
+  for(const field of [goal,...options])field.addEventListener('change',stock);
+  stock();
+
+  // Progress stays on this device. File URLs or private browsing can disable storage.
+  const checks = all('[data-check]');
+  let stored = true;
+  function progress() {
+    const marks = checks.filter(n => n.closest('[data-page]').id === current);
+    const count = marks.filter(n => n.checked).length;
+    byId('saveNote').textContent = !marks.length ? '' :
+      (current === 'life' ? '已观察 ' : current === 'finds' ? '已鉴定 ' : '行前清单 ') + count + ' / ' + marks.length + (stored ? '　保存在本机' : '　仅本次打开有效');
+    for (const mark of all('[data-done]')) {
+      const section = byId(mark.dataset.done);
+      const complete = section.querySelector('[data-check]') && !section.querySelector('[data-check]:not(:checked)');
+      mark.textContent = complete ? '✓' : '';
+      mark.title = complete ? '清单已完成' : '';
+    }
+  }
+  for (const box of checks) {
+    const key = storageKey + '/' + box.dataset.check;
+    try { box.checked = localStorage.getItem(key) === '1'; } catch { stored = false; }
+    box.addEventListener('change', () => {
+      try { localStorage.setItem(key, box.checked ? '1' : '0'); } catch { stored = false; }
+      progress();
+    });
+  }
+  // Integer Y coordinates are compared with the player's feet, including negative boundaries.
+  const whole = el => el.value !== '' && el.validity.valid && Number.isSafeInteger(el.valueAsNumber)
+                      ? el.valueAsNumber : null;
+  if (byId('height')) {
+    const height = byId('height'), go = byId('where');
+    const update = () => {
+      const y = whole(height);
+      const i = y === null ? -1 : Math.floor((287 - y) / 96);
+      all('.depth').forEach((el,index) => el.classList.toggle('on', i === index));
+      if (i >= 0 && i < data.ids.length) {
+        go.href = '#' + data.ids[i];
+        go.textContent = data.roman[i] + ' ' + data.names[i] + ' →';
+      } else {
+        go.removeAttribute('href');
+        go.textContent = height.value === '' && !height.validity.badInput ? '输入高度找路线' : '请填 −384 到 287 的整数';
+      }
+    };
+    height.oninput = update;
+    height.onkeydown = e => { if (e.key === 'Enter' && go.hasAttribute('href')) go.click(); };
+    update();
+  }
+  if (byId('people')) {
+    const output = byId('need');
+    const update = () => {
+      const per = {7:2,6:1,5:1,0:0}[byId('from').value];
+      byId('paid').disabled = per === 0;
+      const total = whole(byId('people')), paid = per === 0 ? 0 : whole(byId('paid')), supply = whole(byId('supply'));
+      output.classList.add('shortage');
+      if (total === null || paid === null || supply === null || !Number.isSafeInteger(total * per)) {
+        output.textContent = '请填写整数。至少一人同行，遗物和已保护的人数不能少于零。'; return;
+      }
+      if (paid > total) { output.textContent = '已有保护的人数不能超过同行人数。'; return; }
+      const need = per * total - paid;
+      output.classList.toggle('shortage', need > supply);
+      output.textContent = per === 0 ? '这段回程不用献遗物，继续留意上升负荷。' :
+        '还要用 ' + need + ' 件。' + (need > supply ? '还差 ' + (need - supply) + ' 件，先别往上走。'
+          : (supply === need ? '刚好够。' : '够用，另有 ' + (supply - need) + ' 件备用。')) +
+          (per === 2 ? '到六层记得停下，每人再用一件。' : '动身前确认每个人都已得到保护。');
+    };
+    for (const n of all('.estimate input,.estimate select')) {
+      n.addEventListener('input', update);
+      n.addEventListener('change', update);
+    }
+    update();
+  }
+  // A reader may follow any subject link, even after hiding completed pages.
+  // These notes live only in this browser, never in the Minecraft save.
+  const ledgers = all('[data-ledger]').map(bar => {
+    const chapter = bar.dataset.ledger;
+    const page = byId(chapter);
+    const cards = all('.animal,.find', page);
+    const pending = bar.querySelector('[data-pending]');
+    const count = bar.querySelector('[role="status"]');
+    const empty = byId(chapter + '-complete');
+    const records = cards.map(card => ({card, box:card.querySelector('[data-check]')}));
+    const pairs = all('[data-relic-pair]',page);
+    const buttons = all('[data-zone]',page);
+    let zone = '';
+    // Build the visual index only when the reader visits the life chapter.
+    // Keep a single set of checkboxes, shared by the index and detail cards.
+    const grid = page.querySelector('[data-portraits]');
+    function showPlates() {
+      if (!grid || grid.childElementCount) return;
+      for (const row of records) {
+        const {card,box}=row;
+        const image=card.querySelector('.specimen img');
+        const tile=make('a',null,'plateTile');
+        tile.href = '#life/'+card.id.slice(6);
+        const frame=make('span',null,'sampleWindow');
+        const duplicate=image.cloneNode(false);
+        duplicate.alt='';
+        frame.append(duplicate);
+        tile.append(frame,make('b',image.alt));
+        tile.hidden=card.hidden;
+        tile.classList.toggle('noted',box.checked);
+        grid.append(tile);
+        row.tile=tile;
+      }
+    }
+    function filter() {
+      let n = 0, done = 0;
+      for (const {card,box,tile} of records) {
+        const within = !zone || card.dataset.layers.includes(zone);
+        card.hidden = !within || (pending.checked && box.checked);
+        if (tile) { tile.hidden=card.hidden; tile.classList.toggle('noted',box.checked); }
+        if (within) { n++; if (box.checked) done++; }
+      }
+      for (const heading of pairs) {
+        const first = heading.nextElementSibling;
+        heading.hidden = first.hidden && first.nextElementSibling.hidden;
+      }
+      const label = (zone ? data.names[Number(zone)-1] + '　' : '') + (chapter==='life'?'已观察 ':'已鉴定 ');
+      count.textContent = label + done + ' / ' + n;
+      empty.hidden = !pending.checked || n!==done;
+    }
+    function select(value) {
+      zone = value;
+      for (const b of buttons) b.setAttribute('aria-pressed',String(b.dataset.zone === zone));
+      filter();
+    }
+    pending.addEventListener('change',filter);
+    for (const button of buttons) button.onclick = () => select(button.dataset.zone);
+    for (const [i,{box}] of records.entries()) box.addEventListener('change',() => {
+      const hidden = pending.checked && box.checked;
+      const focused = document.activeElement===box;
+      filter();
+      if (hidden && focused) {
+        const rest = records.slice(i+1).concat(records.slice(0,i));
+        const next = rest.find(({card}) => !card.hidden);
+        (next ? next.box : pending).focus();
+      }
+    });
+    filter();
+    return {chapter, showPlates, reveal(card) {
+      if (!card.hidden) return;
+      pending.checked = false;
+      select('');
+    }};
+  });
+  function normalize(text) {
+    return text.normalize('NFKC').trim().replace(/\s+/g, '').toLowerCase().replace(/^deepwell:/, '');
+  }
+  const recipeIndex = Object.entries(data.recipes).map(([key,[label, method, count, cells, code]]) => ({
+    key, label, method, count, cells, code,
+    corpus:normalize([label,method,code,key,...cells].join('|'))
+  }));
+  function formulaNode(rec) {
+    const row = make('div', null, 'recipe');
+    row.dataset.recipe = rec.key;
+    const heading = make('h4', rec.label + ' ');
+    heading.append(make('small','× ' + rec.count));
+    row.append(heading,make('span',rec.method));
+    const grid = make('div',null,rec.method === '工作台' ? 'squares' : 'ingredients');
+    if (rec.method === '工作台') {
+      grid.setAttribute('role','group');
+      grid.setAttribute('aria-label','工作台摆法');
+    }
+    for (const cell of rec.cells) grid.append(make('span',cell));
+    row.append(grid);
+    return row;
+  }
+  const formula = byId('formula'), formulae = byId('formulae');
+  let matches = [], shown = 0;
+  function formulas(more = false) {
+    const query = normalize(formula.value);
+    if (!more) {
+      shown = 0;
+      matches = recipeIndex.filter(r => r.corpus.includes(query));
+      if (query) {
+        const rank = r => [r.code, r.key, normalize(r.label)].includes(query) ? 0 :
+                          (normalize(r.label).includes(query) ? 1 : 2);
+        matches.sort((a,b) => rank(a) - rank(b));
+      }
+      formulae.replaceChildren();
+    }
+    for (const rec of matches.slice(shown,shown+12)) formulae.append(formulaNode(rec));
+    shown = Math.min(shown + 12,matches.length);
+    byId('more').hidden = shown >= matches.length;
+    byId('recipeCount').textContent = matches.length ?
+      '共 ' + matches.length + ' 条，已显示 ' + shown + ' 条。' :
+      '找不到这条配方。试着换个材料名，或者用页顶的搜索查刷土、鉴定和交互方法。';
+    for (const el of all('[data-q]')) el.setAttribute('aria-pressed',String(normalize(el.dataset.q) === query));
+  }
+  if (formula) {
+    formula.addEventListener('input', () => formulas());
+    byId('more').onclick = () => formulas(true);
+    for (const el of all('[data-q]')) el.onclick = () => {
+      formula.value = el.dataset.q;
+      formulas();
+    };
+  }
+  // The list contains only inspected files for this release, never a guessed URL.
+  const game = byId('game'), loader = byId('loader');
+  if (game) {
+    const artifact = byId('artifact');
+    function pick() {
+      const value = data.catalog[game.value]?.[loader.value];
+      artifact.hidden = !value;
+      byId('copied').textContent = '';
+      byId('jar').removeAttribute('href');
+      if (!value) return;
+      byId('selection').textContent = 'Minecraft ' + game.value + ' · ' + loader.value;
+      byId('depends').textContent = 'Java ' + value.java + '　/　' + loader.value + ' ' + value.loader
+        + (value.api ? '　/　Fabric API ' + value.api : '　/　无需 Fabric API');
+      byId('jar').href = data.url + value.file;
+      byId('jar').download = value.file;
+      byId('filename').textContent = value.file + '　' + (value.bytes / 1048576).toFixed(2) + ' MiB';
+      byId('digest').value = value.sha;
+    }
+    function offer() {
+      const previous = loader.value;
+      const available = Object.keys(data.catalog[game.value] || {});
+      loader.disabled = !available.length;
+      loader.replaceChildren(new Option(available.length ? '请选择加载器' : '先选游戏版本',''));
+      for (const k of available) loader.add(new Option(k,k));
+      if (available.includes(previous)) loader.value = previous;
+      if (available.length === 1) loader.value = available[0];
+      pick();
+    }
+    for (const gameId of Object.keys(data.catalog)) game.add(new Option(gameId,gameId));
+    game.onchange = offer;
+    loader.onchange = pick;
+    offer();
+    byId('copy').onclick = async () => {
+      const value = byId('digest');
+      try {
+        await navigator.clipboard.writeText(value.value);
+        byId('copied').textContent = '已复制';
+      } catch {
+        value.focus();
+        value.select();
+        byId('copied').textContent = '已选中，请用系统复制命令。';
+      }
+    };
+  }
+  // Build an index of chapter sections. Results land on the paragraph, including from another chapter.
+  const searchBox = byId('query'), results = byId('results');
+  const index = [];
+  for (const chapter of data.chapters) {
+    const page = byId(chapter);
+    const label = data.names[data.ids.indexOf(chapter)] || nav.find(a => a.dataset.nav === chapter).textContent;
+    let section;
+    for (const child of page.children) {
+      if (child.matches('h2,h3,.animal,.find')) {
+        const heading = child.matches('.animal,.find') ? child.querySelector('h3,h4') : child;
+        section = {chapter, label, heading:heading.textContent, terms:(child.dataset.terms || '').split(' ').map(normalize).join('|'), content:'', node:child};
+        index.push(section);
+      }
+      if (section && !child.matches('h2,h3,.pager,.tools,.recordBar,.allMarked,.filter,.formulae,.eyebrow')) {
+        section.content += child.textContent.trim().replace(/\s+/g,' ') + ' ';
+      }
+    }
+  }
+  function lookup() {
+    const raw = searchBox.value.trim();
+    const query = normalize(raw);
+    results.replaceChildren();
+    results.scrollTop = 0;
+    function hit(id,name,context,target,recipe = false) {
+      const link = make('a');
+      const part = target?.id.startsWith('entry-') ? id + '/' + target.id.slice(6) : id;
+      link.setAttribute('href','#' + part);
+      link.append(make('b', name),make('span',context));
+      link.addEventListener('click', e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (recipe) formula.value = raw;
+        if (id === 'life') document.querySelector('[data-zone=""]')?.click();
+        closeDialogs();
+        if (location.hash !== '#' + part) history.pushState(null,'','#' + part);
+        route();
+        if (target) {
+          const box = target.matches('.animal,.find') ? target.querySelector('h3,h4') : target;
+          if (!box.hasAttribute('tabindex')) box.setAttribute('tabindex','-1');
+          box.focus({preventScroll:true});
+          target.scrollIntoView({block:'start'});
+        }
+      });
+      results.append(link);
+    }
+    if (!query) {
+      byId('hits').textContent = data.short ? '这本手册收录了第一次往返。' : '常用条目';
+      for (const id of (data.short ? data.chapters : ['rim','climb','sea','city','post','recipes'])) {
+        const item = index.find(it => it.chapter === id);
+        hit(id,item.label,item.heading,item.node);
+      }
+      return;
+    }
+    const score = it => {
+      if (normalize(it.heading).includes(query) || it.terms.includes(query)) return 0;
+      if (normalize(it.content).includes(query)) return 1;
+      if (normalize(it.label).includes(query)) return 2;
+      return 3;
+    };
+    const found = index.filter(it => score(it)<3).sort((a,b) => score(a)-score(b));
+    const n = recipeIndex.filter(rec => rec.corpus.includes(query)).length;
+    byId('hits').textContent = found.length || n ? '找到 ' + found.length + ' 段文字与 ' + n + ' 条配方。'
+      : (data.short ? '这里没找到。试试目录里的七层完整 Wiki。' : '这里没找到。试试换成游戏里显示的名字。');
+    if (n) hit('recipes', '配方查询 · ' + raw, n + ' 条，以成品或材料名查找。', formula, true);
+    for (const it of found) {
+      const pos = Math.max(0, it.content.toLowerCase().indexOf(raw.toLowerCase()) - 21);
+      const body = it.content.slice(pos,pos+74).trim();
+      const text = (pos > 0 ? '…' : '') + body + (it.content.length > pos+74 ? '…' : '');
+      hit(it.chapter, it.label + '　/　' + it.heading, text, it.node);
+    }
+  }
+  function openSearch() {
+    searchBox.value = '';
+    lookup();
+    search.showModal();
+    searchBox.focus();
+  }
+  document.querySelector('.searchBtn').onclick = openSearch;
+  searchBox.oninput = lookup;
+  searchBox.onkeydown = e => {
+    if (e.key === 'Enter' && !e.isComposing) results.querySelector('a')?.click();
+    if (e.key === 'ArrowDown') results.querySelector('a')?.focus();
+  };
+  let series = [], picture = 0;
+  const stage = byId('stage'), large = byId('large');
+  function view(step) {
+    picture = (picture + step + series.length) % series.length;
+    const small = series[picture];
+    large.src = small.src;
+    large.alt = small.alt;
+    stage.classList.remove('magnify');
+    stage.scrollTo(0,0);
+    byId('caption').textContent = small.alt + '　·　' + small.parentNode.dataset.credit;
+    byId('number').textContent = (picture + 1) + ' / ' + series.length;
+    byId('last').disabled = byId('next').disabled = series.length === 1;
+  }
+  for (const button of all('.zoom')) button.onclick = () => {
+    series = all('.zoom img',button.closest('.leaf')).filter(im => !im.closest('[hidden]'));
+    picture = series.indexOf(button.querySelector('img'));
+    view(0);
+    viewer.showModal();
+  };
+  byId('last').onclick = () => view(-1);
+  byId('next').onclick = () => view(1);
+  large.onclick = () => {
+    if (stage.classList.toggle('magnify')) {
+      stage.scrollTo((stage.scrollWidth - stage.clientWidth)/2,(stage.scrollHeight - stage.clientHeight)/2);
+    }
+  };
+  for (const d of [search,viewer]) {
+    d.querySelector('.close').onclick = () => d.close();
+    d.addEventListener('click', e => {
+      if (e.target !== d) return;
+      const box = d.getBoundingClientRect();
+      if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) d.close();
+    });
+  }
+  document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+    if (viewer.open) {
+      if (['ArrowLeft','ArrowRight'].includes(e.key)) {
+        e.preventDefault();
+        view(e.key === 'ArrowLeft' ? -1 : 1);
+      }
+    } else if (!search.open) {
+      if (e.key === '/' && !e.target.closest?.('input,select,textarea')) { e.preventDefault(); openSearch(); }
+      if (e.key === 'Escape' && menu.classList.contains('open')) { showMenu(false); tocButton.focus(); }
+    }
+  });
+  route(true);
+})();
+</script>
+</body></html>
